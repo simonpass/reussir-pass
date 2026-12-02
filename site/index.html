@@ -1891,10 +1891,15 @@ function bankHTML() {
         <button class="btn ghost" data-bmix="10">10</button><button class="btn ghost" data-bmix="20">20</button><button class="btn ghost" data-bmix="40">40</button>
         <button class="btn blue" id="bWrong" ${allWrong.length ? '' : 'disabled'}>Mes erreurs${allWrong.length ? ` (${allWrong.length})` : ''}</button>
       </div></section>
-    <section class="group"><h3>Chapitres</h3><div class="cards">${docs.map(e => { const t = st(e), n = e.questions.length; return `<div class="exam bankcard">
+    ${bankCards('Chapitres', docs.filter(e => !e.ed), st)}${bankCards('ED (enseignements dirigés)', docs.filter(e => e.ed), st, 'Fascicules d’ED et corrections du tutorat, rangés par thème.')}`;
+}
+function bankCards(h, docs, st, sub) {
+  if (!docs.length) return '';
+  return `<section class="group${docs[0].ed ? ' edgroup' : ''}"><h3>${esc(h)}</h3>${sub ? `<p class="note-src">${esc(sub)}</p>` : ''}<div class="cards">${docs.map(e => { const t = st(e), n = e.questions.length; return `<div class="exam bankcard">
         <span class="t">${esc(e.title)}</span>
         <span class="m"><span>${n} question${n > 1 ? 's' : ''}</span><span>${t.done} faite${t.done > 1 ? 's' : ''} · ${t.ok} réussie${t.ok > 1 ? 's' : ''}</span></span>
         <div class="bar"><i style="width:${n ? t.done / n * 100 : 0}%"></i></div>
+        ${e.ed && e.source ? `<span class="note-src">Source : ${esc(e.source)}</span>` : ''}
         <div class="bankact"><button class="btn ghost sm" data-exam="${esc(e.id)}">Tout, dans l’ordre</button><button class="btn blue sm" data-brand="${esc(e.id)}">20 au hasard</button></div>
       </div>`; }).join('')}</div></section>`;
 }
