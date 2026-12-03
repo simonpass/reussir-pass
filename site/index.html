@@ -834,6 +834,12 @@ body::before, .topbar { background: color-mix(in srgb, var(--brand) 82%, #111); 
 .fixtx { width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
 .fixmine { color: var(--mid); font-size: 12.5px; }
 /* mes flashcards */
+.sfrise { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+.sfj { flex: 0 0 260px; display: grid; gap: 8px; align-content: start; scroll-snap-align: start; border-left: 3px solid var(--brand); padding-left: 10px; }
+.sfj > b { font-size: 18px; color: var(--brand); }
+.sfj figure { margin: 0; display: grid; gap: 4px; }
+.sfj img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+.sfj figcaption { font-size: 12.5px; color: var(--muted); }
 .stemfix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin: -2px 0 6px; }
 .stemfix .fixbtn { font-size: 12.5px; }
 .stem .fixtx { width: 100%; font: inherit; }
@@ -900,6 +906,7 @@ window.__ld = (n, t) => { const f = document.getElementById('splashFill'), s = d
 <script>__ld(80, 'Chargement des modèles 3D…')</script>
 <script src="sde3d.js"></script>
 <script src="cours3d.js"></script>
+<script src="frise.js"></script>
 <script src="model3d.js"></script>
 <script>__ld(90, 'Chargement des coupes…')</script>
 <script src="histo.js"></script>
@@ -1167,14 +1174,27 @@ function m3dHome() {
       <p>Les 4 premières semaines du développement embryonnaire, et la mise en place de l’appareil circulatoire. Faites tourner l’embryon, avancez jour par jour et touchez une structure pour lire ce qu’en dit le cours.</p></div>
     <section class="group"><h3>Semaines de développement</h3><div class="cards">${W.map((w, i) => w.organ ? '' : m3dCard(w, i)).join('')}</div></section>
     ${W.some(w => w.organ) ? `<section class="group"><h3>Mise en place des organes</h3><div class="cards">${W.map((w, i) => w.organ ? m3dCard(w, i) : '').join('')}</div></section>` : ''}
+    ${schemasFriseHTML()}
     ${friseHTML(W)}
   </div>`;
   app.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { if (b.dataset.view === view) return; view = b.dataset.view; store.set('view', view); home(); });
   app.querySelectorAll('[data-m3d]').forEach(b => b.onclick = () => m3dOpen(+b.dataset.m3d, +(b.dataset.st || 0)));
+  app.querySelectorAll('[data-zm]').forEach(im => im.onclick = () => zoom(im.dataset.zm));
   window.scrollTo(0, 0);
 }
 function m3dCard(w, i) { return `<button class="exam m3dcard" data-m3d="${i}"><span class="pill">${esc(w.title)}</span><span class="t">${esc(w.sub.split(' : ')[1] || w.sub)}</span><span class="m">${esc(w.sub.split(' : ')[0])}</span></button>`; }
 /* Frise des 4 semaines : étapes et phrases des corrections d'annales (window.SDE), reliées au jour le plus proche du modèle 3D. */
+/* Frise des schémas du professeur : uniquement les schémas des cours (pas ceux du tutorat), alignés de gauche à droite selon le jour */
+function schemasFriseHTML() {
+  const C = window.COURS3D || {}, by = {}, seen = new Set(), dn = d => +((String(d).match(/\d+/) || [0])[0]);
+  Object.values(C).forEach(wk => Object.entries(wk).forEach(([d, figs]) => (figs || []).forEach(f => {
+    if (/tutorat/i.test(f.source || '') || seen.has(f.src)) return; seen.add(f.src); (by[dn(d)] = by[dn(d)] || []).push(f);
+  })));
+  (window.FRISE_PROF || []).forEach(f => { if (seen.has(f.src)) return; seen.add(f.src); (by[f.day] = by[f.day] || []).push(f); });
+  const days = Object.keys(by).map(Number).sort((a, b) => a - b); if (!days.length) return '';
+  return `<section class="group"><h3>Frise des schémas du cours</h3><p class="note-src">Les schémas des professeurs (cours d’embryologie et de mise en place de l’appareil circulatoire), rangés de gauche à droite selon le jour. Faites défiler, touchez un schéma pour l’agrandir.</p>
+    <div class="sfrise">${days.map(d => `<div class="sfj"><b>J${d}</b>${by[d].map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" data-zm="${esc(f.src)}"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</div></section>`;
+}
 function friseHTML(W) {
   const S = window.SDE || []; if (!S.length) return '';
   const d0 = t => +((String(t).match(/\d+/) || [0])[0]);
@@ -1518,6 +1538,37 @@ function anRender() {
 }
 /* ---------- Aujourd'hui : tableau de bord (vue d'accueil par défaut) ---------- */
 const goView = (v, tab) => { if (tab) { SES.tab = tab; store.set('sesTab', tab); } view = v; store.set('view', view); home(); };
+/* Bilan : questions faites aujourd'hui, chapitres où l'élève pèche, chapitres à travailler davantage (toutes UE).
+   Chapitre = classement BDQCM de l'UE, sinon chapitre de la banque du tutorat. Basé sur ue4:qres (dernier essai de chaque question). */
+function bilanData() {
+  const qres = store.get('qres', {}), today = isoD(new Date()), C = {}, day = { n: 0, ok: 0, ue: {} };
+  BASE.forEach(e => { const u = ueOf(e), B = (window.BDQ || {})[u]; (e.questions || []).forEach((q, k) => {
+    if (!scorable(q)) return; const id = e.id + '#' + k, m = B && B.q[id], name = m ? m[1] : e.bank ? e.title : null, r = qres[id];
+    if (r && r.t && isoD(new Date(r.t)) === today) { day.n++; if (r.p >= 1) day.ok++; const d = day.ue[u] = day.ue[u] || { n: 0, ok: 0 }; d.n++; if (r.p >= 1) d.ok++; }
+    if (!name) return; const key = u + '\u0001' + name, c = C[key] = C[key] || { u, name, tot: 0, done: 0, ok: 0, wrong: [] };
+    c.tot++; if (r) { c.done++; if (r.p >= 1) c.ok++; else c.wrong.push([e.id, k]); }
+  }); });
+  const L = Object.values(C), rate = c => c.done ? c.ok / c.done : 0;
+  const weak = L.filter(c => c.done >= 3 && rate(c) < .6).sort((a, b) => rate(a) - rate(b) || b.done - a.done).slice(0, 5);
+  const more = L.filter(c => c.tot >= 5 && c.done / c.tot < .25 && !weak.includes(c)).sort((a, b) => (b.tot - b.done) - (a.tot - a.done)).slice(0, 4);
+  return { day, weak, more, rate, any: L.some(c => c.done) };
+}
+function bilanHTML() {
+  const { day, weak, more, rate, any } = bilanData(), pc = x => Math.round(x * 100) + ' %';
+  const verdict = !day.n ? 'Rien fait aujourd’hui pour l’instant. Même 20 questions, c’est mieux que zéro.' : day.ok / day.n >= .75 ? 'Bonne journée : continue comme ça.' : day.ok / day.n >= .5 ? 'Correct, mais trop d’erreurs : relis les corrections avant d’enchaîner.' : 'Journée difficile : moins de la moitié de juste. Reprends les chapitres ci-dessous avant d’avancer.';
+  return `<section class="group"><h3>Bilan de la journée</h3><div class="cards">
+    <div class="exam td-card"><span class="t">Aujourd’hui</span>${day.n ? `<span class="m"><b>${day.n}</b> question${day.n > 1 ? 's' : ''} · <b>${day.ok}</b> parfaite${day.ok > 1 ? 's' : ''} (${pc(day.ok / day.n)})</span>${Object.entries(day.ue).sort().map(([u, d]) => `<span class="m">${esc(u)} : ${d.ok}/${d.n}</span>`).join('')}` : ''}<span class="m">${verdict}</span></div>
+    <div class="exam td-card"><span class="t">Cash : là où tu pèches</span>${weak.length ? weak.map((c, i) => `<span class="m"><b>${esc(c.u)} · ${esc(c.name)}</b> : ${pc(rate(c))} de juste sur ${c.done} question${c.done > 1 ? 's' : ''} <button class="btn sm" data-bwk="${i}">Retravailler</button></span>`).join('') : `<span class="m">${any ? 'Aucun chapitre sous 60 % de réussite (sur au moins 3 questions). Pas de point faible net pour l’instant.' : 'Pas encore assez de questions faites pour juger.'}</span>`}</div>
+    <div class="exam td-card"><span class="t">Où mettre plus de temps</span>${more.length ? more.map((c, i) => `<span class="m"><b>${esc(c.u)} · ${esc(c.name)}</b> : ${c.done}/${c.tot} questions faites <button class="btn sm" data-bmo="${i}">Commencer</button></span>`).join('') : '<span class="m">Tous les chapitres ont déjà été bien entamés.</span>'}</div>
+  </div></section>`;
+}
+function bilanBind() {
+  const { weak, more } = bilanData();
+  app.querySelectorAll('[data-bwk]').forEach(b => b.onclick = () => { const c = weak[+b.dataset.bwk]; if (!c) return; ue = c.u; store.set('ue', ue); startList(`À retravailler · ${c.name} · ${c.u}`, shuffle(c.wrong.slice()).slice(0, 30)); });
+  app.querySelectorAll('[data-bmo]').forEach(b => b.onclick = () => { const c = more[+b.dataset.bmo]; if (!c) return; ue = c.u; store.set('ue', ue); const qres = store.get('qres', {}), refs = [];
+    BASE.forEach(e => { if (ueOf(e) !== c.u) return; const B = (window.BDQ || {})[c.u]; (e.questions || []).forEach((q, k) => { const id = e.id + '#' + k, m = B && B.q[id], name = m ? m[1] : e.bank ? e.title : null; if (name === c.name && scorable(q) && !qres[id]) refs.push([e.id, k]); }); });
+    startList(`À découvrir · ${c.name} · ${c.u}`, shuffle(refs).slice(0, 20)); });
+}
 function todayHome() {
   $('#menuBtn').hidden = true; $('#homeBtn').hidden = true; $('#subbar').hidden = true;
   $('#barTitle').textContent = 'Aujourd’hui'; document.documentElement.dataset.ue = ue;
@@ -1548,12 +1599,14 @@ function todayHome() {
         ${p.kind !== 'autre' ? `<button class="btn pgo" data-tdgo="${esc(p.id)}">Commencer</button>` : ''}</div>`; }).join('')}</div>`
         : `<p class="plan-empty">Rien de prévu aujourd’hui. <button class="btn" id="tdCal">Planifier</button></p>`}
     </section>
+    ${bilanHTML()}
     <section class="group"><h3>Résultats</h3><div class="cards">
       ${card('tdNotes', 'Dernières notes', notes.length ? notes.map(([id, h]) => `<span class="m">${esc(byId[id].title)} : <span class="best">${fmt(h.last)}/20</span></span>`).join('') : '<span class="m">Aucune épreuve faite.</span>', notes.length ? 'Annales' : 'Faire une épreuve')}
       ${card('tdNo', 'Bêtes noires · ' + esc(ue), `<span class="m">${noires ? pl(noires, 'question') + ' ratée' + (noires > 1 ? 's.' : '.') : 'Aucune question ratée.'}</span>`, noires && anStrict() ? 'Les retravailler' : 'S’entraîner')}
       <div class="exam td-card"><span class="t">7 derniers jours</span>${hasJ ? `<div class="td-week">${days.map(([d, n]) => `<div><i style="height:${Math.round(n / mx * 100)}%"></i><b>${n}</b><small>${esc(d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 3))}</small></div>`).join('')}</div><span class="m">Questions faites par jour.</span>` : '<span class="m">Pas encore d’historique : il se remplit dès votre prochaine question.</span>'}</div>
     </div></section></div>`;
   const on = (id, f) => { const b = $('#' + id); if (b) b.onclick = f; };
+  bilanBind();
   on('tdFc', () => goView('fc'));
   on('tdAn', () => { if (anBusy) { view = 'ses'; store.set('view', view); SES.tab = 'ancrage'; store.set('sesTab', 'ancrage'); sesHome(); AN = an; anRender(); } else goView('ses', 'ancrage'); });
   on('tdDem', () => goView('dem'));
