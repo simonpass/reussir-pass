@@ -860,6 +860,15 @@ body::before, .topbar { background: color-mix(in srgb, var(--brand) 82%, #111); 
 .dem-list { display: grid; gap: 10px; }
 .dem-item { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--mid); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; }
 .td-card { gap: 6px; } .td-card .btn { margin-top: 4px; }
+.bil-wide { grid-column: 1 / -1; }
+.bil-ue { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; }
+.bil-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.bil-n { flex: 1; display: flex; flex-direction: column; min-width: 0; } .bil-n small { color: var(--muted); }
+.td-card .bil-row .btn { margin-top: 0; flex: none; }
+.bil-tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.bil-tag.bad { background: var(--bad-soft); color: var(--bad); } .bil-tag.mid { background: var(--mid-soft); color: var(--mid); } .bil-tag.ok { background: var(--brand-soft); color: var(--brand); } .bil-tag.good { background: var(--ok-soft); color: var(--ok); }
+.bil-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.bil-note { font-size: 12px; color: var(--muted); }
 .td-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 90px; }
 .td-week div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 12px; }
 .td-week i { display: block; width: 70%; min-height: 2px; background: var(--brand); border-radius: 3px 3px 0 0; }
@@ -1538,36 +1547,58 @@ function anRender() {
 }
 /* ---------- Aujourd'hui : tableau de bord (vue d'accueil par défaut) ---------- */
 const goView = (v, tab) => { if (tab) { SES.tab = tab; store.set('sesTab', tab); } view = v; store.set('view', view); home(); };
-/* Bilan : questions faites aujourd'hui, chapitres où l'élève pèche, chapitres à travailler davantage (toutes UE).
-   Chapitre = classement BDQCM de l'UE, sinon chapitre de la banque du tutorat. Basé sur ue4:qres (dernier essai de chaque question). */
+/* Bilan : questions faites aujourd'hui, temps estimé, points faibles (réussite pondérée : aujourd'hui ×3, 7 derniers jours ×2, avant ×1),
+   priorités pour demain, chapitres jamais ou peu travaillés (toutes UE). Chapitre = classement BDQCM de l'UE, sinon banque du tutorat.
+   Basé sur ue4:qres (dernier essai de chaque question : p, t, w). */
+const BIL_MIN = 4;
 function bilanData() {
-  const qres = store.get('qres', {}), today = isoD(new Date()), C = {}, day = { n: 0, ok: 0, ue: {} };
+  const qres = store.get('qres', {}), now = Date.now(), today = isoD(new Date()), C = {}, day = { n: 0, ok: 0, ue: {}, ts: [] };
   BASE.forEach(e => { const u = ueOf(e), B = (window.BDQ || {})[u]; (e.questions || []).forEach((q, k) => {
     if (!scorable(q)) return; const id = e.id + '#' + k, m = B && B.q[id], name = m ? m[1] : e.bank ? e.title : null, r = qres[id];
-    if (r && r.t && isoD(new Date(r.t)) === today) { day.n++; if (r.p >= 1) day.ok++; const d = day.ue[u] = day.ue[u] || { n: 0, ok: 0 }; d.n++; if (r.p >= 1) d.ok++; }
-    if (!name) return; const key = u + '\u0001' + name, c = C[key] = C[key] || { u, name, tot: 0, done: 0, ok: 0, wrong: [] };
-    c.tot++; if (r) { c.done++; if (r.p >= 1) c.ok++; else c.wrong.push([e.id, k]); }
+    const isT = r && r.t && isoD(new Date(r.t)) === today;
+    if (isT) { day.n++; day.ts.push(r.t); if (r.p >= 1) day.ok++; const d = day.ue[u] = day.ue[u] || { n: 0, ok: 0 }; d.n++; if (r.p >= 1) d.ok++; }
+    if (!name) return; const key = u + '\u0001' + name, c = C[key] = C[key] || { u, name, tot: 0, done: 0, ok: 0, sw: 0, sp: 0, rec: 0, wrong: [], fresh: [] };
+    c.tot++;
+    if (!r) { c.fresh.push([e.id, k]); return; }
+    const wt = isT ? 3 : r.t && now - r.t < 7 * DAY ? 2 : 1, p = Math.max(0, Math.min(1, r.p || 0));
+    c.done++; c.sw += wt; c.sp += wt * p; if (wt > 1) c.rec++; if (r.p >= 1) c.ok++; else c.wrong.push([e.id, k]);
   }); });
-  const L = Object.values(C), rate = c => c.done ? c.ok / c.done : 0;
-  const weak = L.filter(c => c.done >= 3 && rate(c) < .6).sort((a, b) => rate(a) - rate(b) || b.done - a.done).slice(0, 5);
-  const more = L.filter(c => c.tot >= 5 && c.done / c.tot < .25 && !weak.includes(c)).sort((a, b) => (b.tot - b.done) - (a.tot - a.done)).slice(0, 4);
-  return { day, weak, more, rate, any: L.some(c => c.done) };
+  day.ts.sort((a, b) => a - b); let ms = 0; for (let i = 1; i < day.ts.length; i++) ms += Math.min(day.ts[i] - day.ts[i - 1], 4 * 6e4);
+  day.min = day.n ? Math.round(ms / 6e4) + 1 : 0;
+  const L = Object.values(C), rate = c => c.sw ? c.sp / c.sw : 0;
+  const tag = c => rate(c) < .45 ? ['Gros point faible', 'bad'] : rate(c) < .65 ? ['À retravailler', 'mid'] : rate(c) < .8 ? ['Correct', 'ok'] : ['Solide', 'good'];
+  const rated = L.filter(c => c.done >= BIL_MIN);
+  const weak = rated.filter(c => rate(c) < .65).sort((a, b) => rate(a) - rate(b) || b.rec - a.rec || b.done - a.done).slice(0, 8);
+  const solid = rated.filter(c => rate(c) >= .8).sort((a, b) => rate(b) - rate(a));
+  const rare = L.filter(c => c.tot >= 5 && c.done / c.tot < .25).sort((a, b) => a.done - b.done || b.tot - a.tot).slice(0, 6);
+  const prio = []; weak.slice(0, 2).forEach(c => prio.push({ c, kind: 'weak' }));
+  if (rare[0]) prio.push({ c: rare[0], kind: 'rare' });
+  weak.slice(2).concat(rare.slice(1)).forEach(c => { if (prio.length < 3 && !prio.some(x => x.c === c)) prio.push({ c, kind: weak.includes(c) ? 'weak' : 'rare' }); });
+  return { day, weak, solid, rare, prio, rate, tag, any: L.some(c => c.done) };
 }
 function bilanHTML() {
-  const { day, weak, more, rate, any } = bilanData(), pc = x => Math.round(x * 100) + ' %';
-  const verdict = !day.n ? 'Rien fait aujourd’hui pour l’instant. Même 20 questions, c’est mieux que zéro.' : day.ok / day.n >= .75 ? 'Bonne journée : continue comme ça.' : day.ok / day.n >= .5 ? 'Correct, mais trop d’erreurs : relis les corrections avant d’enchaîner.' : 'Journée difficile : moins de la moitié de juste. Reprends les chapitres ci-dessous avant d’avancer.';
-  return `<section class="group"><h3>Bilan de la journée</h3><div class="cards">
-    <div class="exam td-card"><span class="t">Aujourd’hui</span>${day.n ? `<span class="m"><b>${day.n}</b> question${day.n > 1 ? 's' : ''} · <b>${day.ok}</b> parfaite${day.ok > 1 ? 's' : ''} (${pc(day.ok / day.n)})</span>${Object.entries(day.ue).sort().map(([u, d]) => `<span class="m">${esc(u)} : ${d.ok}/${d.n}</span>`).join('')}` : ''}<span class="m">${verdict}</span></div>
-    <div class="exam td-card"><span class="t">Cash : là où tu pèches</span>${weak.length ? weak.map((c, i) => `<span class="m"><b>${esc(c.u)} · ${esc(c.name)}</b> : ${pc(rate(c))} de juste sur ${c.done} question${c.done > 1 ? 's' : ''} <button class="btn sm" data-bwk="${i}">Retravailler</button></span>`).join('') : `<span class="m">${any ? 'Aucun chapitre sous 60 % de réussite (sur au moins 3 questions). Pas de point faible net pour l’instant.' : 'Pas encore assez de questions faites pour juger.'}</span>`}</div>
-    <div class="exam td-card"><span class="t">Où mettre plus de temps</span>${more.length ? more.map((c, i) => `<span class="m"><b>${esc(c.u)} · ${esc(c.name)}</b> : ${c.done}/${c.tot} questions faites <button class="btn sm" data-bmo="${i}">Commencer</button></span>`).join('') : '<span class="m">Tous les chapitres ont déjà été bien entamés.</span>'}</div>
+  const { day, weak, solid, rare, prio, rate, tag, any } = bilanData(), pc = x => Math.round(x * 100) + ' %', s = n => n > 1 ? 's' : '';
+  const verdict = !day.n ? 'Rien fait aujourd’hui pour l’instant. Même 20 questions, c’est mieux que zéro.' : day.ok / day.n >= .75 ? 'Bonne journée : continue comme ça.' : day.ok / day.n >= .5 ? 'Correct, mais trop d’erreurs : relis les corrections avant d’enchaîner.' : 'Journée difficile : moins de la moitié de juste. Reprends tes points faibles avant d’avancer.';
+  const byUe = {}; weak.forEach((c, i) => (byUe[c.u] = byUe[c.u] || []).push([c, i]));
+  const why = p => p.kind === 'weak' ? `${pc(rate(p.c))} de réussite sur ${p.c.done} question${s(p.c.done)} : c’est là que tu perds le plus de points.` : p.c.done ? `Seulement ${p.c.done}/${p.c.tot} questions faites : tu ne sais pas encore où tu en es.` : `Jamais travaillé (${p.c.tot} questions) : à découvrir avant qu’il soit trop tard.`;
+  return `<section class="group" id="bilan"><h3>Bilan de la journée</h3><div class="cards">
+    <div class="exam td-card bil-wide"><span class="t">Aujourd’hui</span>${day.n ? `<span class="m"><b>${day.n}</b> question${s(day.n)} · <b>${day.ok}</b> parfaite${s(day.ok)} (${pc(day.ok / day.n)}) · environ <b>${day.min} min</b></span>${Object.entries(day.ue).sort().map(([u, d]) => `<span class="m">${esc(u)} : ${d.ok}/${d.n} (${pc(d.ok / d.n)})</span>`).join('')}` : ''}<span class="m">${verdict}</span></div>
+    <div class="exam td-card bil-wide"><span class="t">Tes points faibles</span>${weak.length ? Object.entries(byUe).sort().map(([u, l]) => `<span class="bil-ue">${esc(u)}</span>${l.map(([c, i]) => { const [lb, cl] = tag(c); return `<span class="bil-row"><span class="bil-tag ${cl}">${lb}</span><span class="bil-n"><b>${esc(c.name)}</b><small>${pc(rate(c))} de réussite · ${c.done} question${s(c.done)}${c.rec ? ' dont ' + c.rec + ' récente' + s(c.rec) : ''}</small></span><button class="btn sm" data-bwk="${i}">Retravailler</button></span>`; }).join('')}`).join('')
+      : `<span class="m">${any ? `Aucun chapitre sous 65 % de réussite (sur au moins ${BIL_MIN} questions). Pas de point faible net pour l’instant.` : 'Pas encore assez de questions faites pour juger.'}</span>`}
+      ${solid.length ? `<span class="m"><span class="bil-tag good">Solide</span> ${solid.slice(0, 4).map(c => esc(c.u + ' · ' + c.name)).join(', ')}${solid.length > 4 ? ' et ' + (solid.length - 4) + ' autre' + s(solid.length - 4) : ''}</span>` : ''}
+      <span class="m bil-note">Réussite pondérée : les réponses d’aujourd’hui comptent triple, celles des 7 derniers jours double. Minimum ${BIL_MIN} questions par chapitre.</span></div>
+    <div class="exam td-card bil-wide"><span class="t">Où mettre ton temps demain</span>${prio.length ? prio.map((p, i) => `<span class="bil-row"><span class="bil-num">${i + 1}</span><span class="bil-n"><b>${esc(p.c.u)} · ${esc(p.c.name)}</b><small>${why(p)}</small></span><button class="btn sm" data-bpr="${i}">${p.kind === 'weak' ? 'Retravailler' : 'Commencer'}</button></span>`).join('') : '<span class="m">Fais quelques questions pour obtenir tes priorités.</span>'}</div>
+    <div class="exam td-card bil-wide"><span class="t">Jamais ou peu travaillés</span>${rare.length ? rare.map((c, i) => `<span class="bil-row"><span class="bil-tag ${c.done ? 'mid' : 'bad'}">${c.done ? 'Peu travaillé' : 'Jamais ouvert'}</span><span class="bil-n"><b>${esc(c.u)} · ${esc(c.name)}</b><small>${c.done}/${c.tot} questions faites</small></span><button class="btn sm" data-bmo="${i}">Commencer</button></span>`).join('') : '<span class="m">Tous les chapitres ont déjà été bien entamés.</span>'}</div>
   </div></section>`;
 }
 function bilanBind() {
-  const { weak, more } = bilanData();
-  app.querySelectorAll('[data-bwk]').forEach(b => b.onclick = () => { const c = weak[+b.dataset.bwk]; if (!c) return; ue = c.u; store.set('ue', ue); startList(`À retravailler · ${c.name} · ${c.u}`, shuffle(c.wrong.slice()).slice(0, 30)); });
-  app.querySelectorAll('[data-bmo]').forEach(b => b.onclick = () => { const c = more[+b.dataset.bmo]; if (!c) return; ue = c.u; store.set('ue', ue); const qres = store.get('qres', {}), refs = [];
-    BASE.forEach(e => { if (ueOf(e) !== c.u) return; const B = (window.BDQ || {})[c.u]; (e.questions || []).forEach((q, k) => { const id = e.id + '#' + k, m = B && B.q[id], name = m ? m[1] : e.bank ? e.title : null; if (name === c.name && scorable(q) && !qres[id]) refs.push([e.id, k]); }); });
-    startList(`À découvrir · ${c.name} · ${c.u}`, shuffle(refs).slice(0, 20)); });
+  const { weak, rare, prio } = bilanData();
+  const go = (c, kind) => { if (!c) return; ue = c.u; store.set('ue', ue);
+    if (kind === 'weak') { const qres = store.get('qres', {}), w = r => (qres[r[0] + '#' + r[1]] || {}).w || 0; startList(`À retravailler · ${c.name} · ${c.u}`, shuffle(c.wrong.slice()).sort((a, b) => w(b) - w(a)).slice(0, 30)); }
+    else startList(`À découvrir · ${c.name} · ${c.u}`, shuffle(c.fresh.slice()).slice(0, 20)); };
+  app.querySelectorAll('[data-bwk]').forEach(b => b.onclick = () => go(weak[+b.dataset.bwk], 'weak'));
+  app.querySelectorAll('[data-bmo]').forEach(b => b.onclick = () => go(rare[+b.dataset.bmo], 'rare'));
+  app.querySelectorAll('[data-bpr]').forEach(b => b.onclick = () => { const p = prio[+b.dataset.bpr]; if (p) go(p.c, p.kind); });
 }
 function todayHome() {
   $('#menuBtn').hidden = true; $('#homeBtn').hidden = true; $('#subbar').hidden = true;
