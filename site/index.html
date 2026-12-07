@@ -834,6 +834,8 @@ body::before, .topbar { background: color-mix(in srgb, var(--brand) 82%, #111); 
 .fixtx { width: 100%; font: inherit; font-size: 15px; color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
 .fixmine { color: var(--mid); font-size: 12.5px; }
 /* mes flashcards */
+.sfrow { display: grid; gap: 6px; margin-bottom: 14px; }
+.sfrow h4 { margin: 0; font-size: 15px; color: var(--brand); }
 .sfrise { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
 .sfj { flex: 0 0 260px; display: grid; gap: 8px; align-content: start; scroll-snap-align: start; border-left: 3px solid var(--brand); padding-left: 10px; }
 .sfj > b { font-size: 18px; color: var(--brand); }
@@ -1202,7 +1204,7 @@ function schemasFriseHTML() {
   (window.FRISE_PROF || []).forEach(f => { if (seen.has(f.src)) return; seen.add(f.src); (by[f.day] = by[f.day] || []).push(f); });
   const days = Object.keys(by).map(Number).sort((a, b) => a - b); if (!days.length) return '';
   return `<section class="group"><h3>Frise des schémas du cours</h3><p class="note-src">Les schémas des professeurs (cours d’embryologie et de mise en place de l’appareil circulatoire), rangés de gauche à droite selon le jour. Faites défiler, touchez un schéma pour l’agrandir.</p>
-    <div class="sfrise">${days.map(d => `<div class="sfj"><b>J${d}</b>${by[d].map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" data-zm="${esc(f.src)}"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</div></section>`;
+    ${[[0, 6, '1re semaine'], [7, 13, '2e semaine'], [14, 21, '3e semaine'], [22, 99, '4e semaine et après']].map(([a, b, t]) => { const ds = days.filter(d => d >= a && d <= b); return ds.length ? `<div class="sfrow"><h4>${t}</h4><div class="sfrise">${ds.map(d => `<div class="sfj"><b>J${d}</b>${by[d].map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" data-zm="${esc(f.src)}"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>`).join('')}</div></div>` : ''; }).join('')}</section>`;
 }
 function friseHTML(W) {
   const S = window.SDE || []; if (!S.length) return '';
@@ -1600,6 +1602,15 @@ function bilanBind() {
   app.querySelectorAll('[data-bmo]').forEach(b => b.onclick = () => go(rare[+b.dataset.bmo], 'rare'));
   app.querySelectorAll('[data-bpr]').forEach(b => b.onclick = () => { const p = prio[+b.dataset.bpr]; if (p) go(p.c, p.kind); });
 }
+/* « Mes copies » : les copies corrigées des épreuves et séries déjà faites, à relire telles qu'elles ont été rendues */
+function copiesHome() {
+  $('#menuBtn').hidden = true; $('#homeBtn').hidden = false; $('#subbar').hidden = true; $('#barTitle').textContent = 'Mes copies';
+  const L = store.get('copies', []);
+  app.innerHTML = `<div class="home wrap"><div class="hero"><span class="eyebrow">Historique</span><h2>Mes <em>copies</em></h2><p>Les ${L.length ? L.length + ' dernières' : ''} copies corrigées, telles que vous les avez rendues (60 au maximum). Touchez une copie pour la relire avec sa correction.</p></div>
+    ${L.length ? `<div class="dem-list">${L.map((c, i) => `<button class="card-row" data-cp="${i}" style="text-align:left"><div class="cr-txt"><b>${esc(c.title)}</b><span>${fmt(c.note)}/20 · ${c.qs.length} question${c.qs.length > 1 ? 's' : ''}</span><small class="note-src">${esc(new Date(c.at).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</small></div></button>`).join('')}</div>` : '<p class="note-src">Aucune copie pour l’instant : elles s’enregistrent ici dès votre prochaine copie corrigée.</p>'}</div>`;
+  app.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { const c = L[+b.dataset.cp]; if (c) renderCorrection(Object.assign({}, c, { _old: true })); });
+  window.scrollTo(0, 0);
+}
 function todayHome() {
   $('#menuBtn').hidden = true; $('#homeBtn').hidden = true; $('#subbar').hidden = true;
   $('#barTitle').textContent = 'Aujourd’hui'; document.documentElement.dataset.ue = ue;
@@ -1633,12 +1644,14 @@ function todayHome() {
     ${bilanHTML()}
     <section class="group"><h3>Résultats</h3><div class="cards">
       ${card('tdNotes', 'Dernières notes', notes.length ? notes.map(([id, h]) => `<span class="m">${esc(byId[id].title)} : <span class="best">${fmt(h.last)}/20</span></span>`).join('') : '<span class="m">Aucune épreuve faite.</span>', notes.length ? 'Annales' : 'Faire une épreuve')}
+      ${card('tdCp', 'Mes copies', `<span class="m">${(store.get('copies', [])).length ? pl(store.get('copies', []).length, 'copie') + ' corrigée' + (store.get('copies', []).length > 1 ? 's' : '') + ' à relire.' : 'Vos copies corrigées s’enregistreront ici.'}</span>`, 'Voir')}
       ${card('tdNo', 'Bêtes noires · ' + esc(ue), `<span class="m">${noires ? pl(noires, 'question') + ' ratée' + (noires > 1 ? 's.' : '.') : 'Aucune question ratée.'}</span>`, noires && anStrict() ? 'Les retravailler' : 'S’entraîner')}
       <div class="exam td-card"><span class="t">7 derniers jours</span>${hasJ ? `<div class="td-week">${days.map(([d, n]) => `<div><i style="height:${Math.round(n / mx * 100)}%"></i><b>${n}</b><small>${esc(d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 3))}</small></div>`).join('')}</div><span class="m">Questions faites par jour.</span>` : '<span class="m">Pas encore d’historique : il se remplit dès votre prochaine question.</span>'}</div>
     </div></section></div>`;
   const on = (id, f) => { const b = $('#' + id); if (b) b.onclick = f; };
   bilanBind();
   on('tdFc', () => goView('fc'));
+  on('tdCp', () => copiesHome());
   on('tdAn', () => { if (anBusy) { view = 'ses'; store.set('view', view); SES.tab = 'ancrage'; store.set('sesTab', 'ancrage'); sesHome(); AN = an; anRender(); } else goView('ses', 'ancrage'); });
   on('tdDem', () => goView('dem'));
   on('tdCal', () => goView('cal'));
@@ -2699,11 +2712,12 @@ function renderCorrection(done) {
     const q = findQ(pair[0], pair[1]);
     const r = grade(q, done.saved[key(i)]);
     if (r) { pts += r.pts; max += 1; }
-    if (r && !(done.mode === 'train' && done.revealed[key(i)])) recordResult(pair[0], pair[1], r);
+    if (r && !done._old && !(done.mode === 'train' && done.revealed[key(i)])) recordResult(pair[0], pair[1], r);
     return { q, r, i };
   });
   const note = max ? pts / max * 20 : 0;
-  if (done.examId !== 'mix') {
+  if (!done._old) { const L = store.get('copies', []); L.unshift({ at: Date.now(), note, title: done.title, examId: done.examId, qs: done.qs, saved: done.saved, revealed: done.revealed || {}, mode: done.mode, elapsed: done.elapsed, intro: done.intro || '' }); store.set('copies', L.slice(0, 60)); }
+  if (done.examId !== 'mix' && !done._old) {
     const hist = store.get('hist', {});
     const h = hist[done.examId] || { best: 0 };
     hist[done.examId] = { last: note, best: Math.max(h.best || 0, note), at: Date.now() };
