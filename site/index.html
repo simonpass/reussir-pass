@@ -921,6 +921,7 @@ window.__ld = (n, t) => { const f = document.getElementById('splashFill'), s = d
 <script src="sde3d.js"></script>
 <script src="cours3d.js"></script>
 <script src="frise.js"></script>
+<script src="nouveautes.js"></script>
 <script src="model3d.js"></script>
 <script>__ld(90, 'Chargement des coupes…')</script>
 <script src="histo.js"></script>
@@ -2818,6 +2819,20 @@ window.UE4 = {
   setTitle(t) { $('#barTitle').textContent = t; $('#homeBtn').hidden = false; $('#menuBtn').hidden = true; S = null; stopTimer(); }
 };
 home();
+/* Notification des mises à jour : fenêtre « Quoi de neuf » à la première visite après chaque mise en ligne (ue4:vu = dernière nouveauté vue ; à la toute première visite on mémorise seulement). */
+(function () {
+  const N = window.NOUVEAUTES || []; if (!N.length) return;
+  let vu = store.get('vu', null);
+  if (vu === null) { if (!Object.keys(store.get('qres', {})).length) { store.set('vu', N[0].id); return; } vu = N[1] ? N[1].id : ''; } // élève déjà actif : on lui montre la dernière mise à jour
+  const neuf = []; for (const n of N) { if (n.id === vu) break; neuf.push(n); } if (!neuf.length) return;
+  setTimeout(() => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="dialog" role="dialog" aria-modal="true" style="max-width:520px"><h3>Quoi de neuf sur le site ?</h3>${neuf.slice(0, 4).map(n => `<div style="margin:8px 0"><b>Mise à jour du ${esc(n.date)}</b><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px">${n.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}<div class="row"><button class="btn orange" data-ok>J’ai vu</button></div></div>`;
+    document.body.appendChild(m);
+    const close = () => { store.set('vu', N[0].id); m.remove(); };
+    m.querySelector('[data-ok]').onclick = close; m.onclick = e => { if (e.target === m) close(); };
+  }, 900);
+})();
 if (window.UE4Import) Promise.resolve(window.UE4Import.init()).then(receiveTransfer).then(() => window.Compte && window.Compte.init()).then(() => { try { const q = new URLSearchParams(location.search); const m = q.get('compte'); if ((m === 'signup' || m === 'login') && window.Compte && window.Compte.on) { history.replaceState(null, '', location.pathname); if (!window.Compte.user) window.Compte[m](); } } catch (e) {} });
 })();
 </script>
