@@ -90,6 +90,8 @@ button:focus-visible, .item:focus-within, a:focus-visible { outline: 3px solid v
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
 .seg button { border: 0; background: transparent; padding: 9px 16px; border-radius: 7px; font-weight: 600; color: var(--muted); min-height: 44px; }
 .seg button.on { background: var(--brand); color: var(--brand-ink); }
+.home > * { min-width: 0; }
+.seg { max-width: 100%; flex-wrap: wrap; }
 .modehelp { color: var(--muted); font-size: 15px; flex: 1 1 260px; }
 .group h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
@@ -2005,7 +2007,7 @@ function bindBank() {
   const docs = bankDocs();
   const all = () => docs.flatMap(e => e.questions.map((q, k) => scorable(q) ? [e.id, k] : null).filter(Boolean));
   app.querySelectorAll('[data-bmix]').forEach(b => b.onclick = () => { const l = shuffle(all()).slice(0, +b.dataset.bmix); if (l.length) startList(`Banque ${ue} · série aléatoire`, l); });
-  app.querySelectorAll('[data-brand]').forEach(b => b.onclick = () => { const e = byId[b.dataset.brand]; const l = shuffle(e.questions.map((q, k) => scorable(q) ? [e.id, k] : null).filter(Boolean)).slice(0, 20); if (l.length) startList(`${e.title} · 20 au hasard`, l); });
+  app.querySelectorAll('[data-brand]').forEach(b => b.onclick = () => { const e = byId[b.dataset.brand]; const sc = e.questions.map((q, k) => scorable(q) ? [e.id, k] : null).filter(Boolean), l = shuffle(sc.length ? sc : e.questions.map((q, k) => [e.id, k])).slice(0, 20); if (l.length) startList(`${e.title} · ${sc.length ? '20 au hasard' : 'exercices au hasard'}`, l); });
   const w = $('#bWrong'); if (w) w.onclick = () => { const qres = store.get('qres', {}); const l = shuffle(docs.flatMap(e => e.questions.map((q, k) => { const r = qres[e.id + '#' + k]; return r && r.p < 1 ? [e.id, k] : null; }).filter(Boolean))).slice(0, 40); if (l.length) startList(`Banque ${ue} · mes erreurs`, l); };
 }
 /* ---------- araignée de compétences : un axe par matière (ou par chapitre si l'UE a moins de 3 matières) ---------- */
