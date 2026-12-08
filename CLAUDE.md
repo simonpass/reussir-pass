@@ -7,3 +7,4 @@
 - Tester au format iPad (820×1180) avant de proposer la fusion.
 - Quand Simon dit « traite les demandes » : suivre la section « Traiter les demandes » de `REPRISE.md` (`node tools/demandes.js list`).
 - Pour reprendre le travail (nouvelle session ou autre compte), lire `REPRISE.md`.
+- **À chaque mise en ligne** (demande de Simon) : ajouter EN TÊTE de `site/nouveautes.js` une entrée `{ id: 'AAAA-MM-JJ' (+ lettre si plusieurs le même jour), date: 'J mois', points: [phrases courtes, tutoiement] }` décrivant les changements visibles pour l'élève ; elle s'affiche une fois à Christophe (« Quoi de neuf ? ») à sa prochaine visite.

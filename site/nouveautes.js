@@ -1,0 +1,19 @@
+/* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
+   À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
+window.NOUVEAUTES = [
+  { id: '2026-12-08b', date: '8 décembre', points: [
+    'Vérification complète du site : toutes les épreuves, banques, chapitres et modèles 3D ont été testés.',
+    'Fiches d’ED de chimie organique : le bouton « au hasard » tire maintenant les exercices.',
+    'Sur téléphone, les onglets de Sessions ne débordent plus.',
+    'Plusieurs corrections du tutorat qui se contredisaient sont maintenant signalées en remarque.'
+  ] },
+  { id: '2026-12-07', date: '7 décembre', points: [
+    'Frise des schémas du prof : une ligne par semaine, 2e semaine ajoutée, et elle ne déborde plus de l’écran.',
+    '« Mes copies » (onglet Aujourd’hui) : tes copies corrigées sont gardées et se relisent quand tu veux.',
+    'UE5 : le chapitre Fécondation a été retiré du classement.'
+  ] },
+  { id: '2026-12-03', date: '3 décembre', points: [
+    'Aujourd’hui : bilan de la journée, tes points faibles et où mettre plus de temps.',
+    'Modèles 3D : frise des schémas du prof, jour par jour.'
+  ] }
+];
