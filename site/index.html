@@ -1289,10 +1289,26 @@ function recurIndex(u) {
   const score = q => { const g = sig(q); const its = g.it.filter(t => t.length >= 15); return 2 * (g.st.length >= 20 ? n('s:' + g.st) : 0) + (its.length ? its.reduce((a, t) => a + n('i:' + t), 0) / its.length : 0); };
   return (RECUR[u] = { score, full: q => { const g = sig(q); return g.st + '|' + g.it.join('|'); } });
 }
-function sesChapters() { return bdqData() || []; }
-function sesRefs() {
+/* Session flash : questions des annales (classement BDQ.q) et/ou des banques BDQCM (bq-*) et ED (ed-*), rangées par chapitre dans BDQ.qb.
+   Source d'une question : 'a' annale (ou import), 'b' BDQCM, 'e' ED. Choix gardé dans 'sesSrc' (annales seules par défaut). */
+const sesSrcGet = () => { const v = store.get('sesSrc', ['a']); return Array.isArray(v) && v.length ? v : ['a']; };
+const srcOf = id => { const e = byId[id]; return e && e.bank ? (id.startsWith('ed-') ? 'e' : 'b') : 'a'; };
+const ueSrcs = u => { const B = (window.BDQ || {})[u] || {}, ids = Object.keys(Object.assign({}, B.q, B.qb)).map(k => k.slice(0, k.lastIndexOf('#'))); return ['a', 'b', 'e'].filter(x => ids.some(id => srcOf(id) === x)); };
+function sesChapters(flash) {
+  const base = bdqData() || [];
+  if (!flash) return base;
+  const B = (window.BDQ || {})[ue]; if (!B) return [];
+  const src = new Set(sesSrcGet()), seen = new Set();
+  const mats = B.matieres.map(m => ({ nom: m.nom, chapitres: m.chapitres.map(c => ({ nom: c, keys: [] })) }));
+  const put = (m, c, ref) => { const id = ref[0] + '#' + ref[1]; if (seen.has(id) || !src.has(srcOf(ref[0]))) return; const M = mats.find(x => x.nom === m), C = M && M.chapitres.find(x => x.nom === c); if (C) { seen.add(id); C.keys.push(ref); } };
+  base.forEach(M => M.chapitres.forEach(C => C.keys.forEach(ref => put(M.nom, C.nom, ref))));
+  Object.entries(B.qb || {}).forEach(([key, [m, c]]) => { const i = key.lastIndexOf('#'), eid = key.slice(0, i), k = +key.slice(i + 1); if (findQ(eid, k)) put(m, c, [eid, k]); });
+  mats.forEach(M => { M.chapitres = M.chapitres.filter(C => (C.keys = C.keys.filter(([e, k]) => scorable(findQ(e, k)))).length); M.chapitres.forEach(C => { C.st = { n: C.keys.length }; }); });
+  return mats.filter(M => M.chapitres.length);
+}
+function sesRefs(mats) {
   const sel = new Set(sesSelGet()), out = [], seen = new Set();
-  sesChapters().forEach(M => M.chapitres.forEach(C => { if (sel.has(chapId(M.nom, C.nom))) C.keys.forEach(r => { const id = r[0] + '#' + r[1]; if (!seen.has(id)) { seen.add(id); out.push(r); } }); }));
+  mats.forEach(M => M.chapitres.forEach(C => { if (sel.has(chapId(M.nom, C.nom))) C.keys.forEach(r => { const id = r[0] + '#' + r[1]; if (!seen.has(id)) { seen.add(id); out.push(r); } }); }));
   return out.filter(([e, k]) => { const q = findQ(e, k); return q && scorable(q); });
 }
 const sesCours = refs => refs.filter(([e, k]) => !isCalc(findQ(e, k)));
@@ -1304,8 +1320,8 @@ function sesHome() {
   if (SES.tab === 'noires') return noiresHome();
   if (SES.tab === 'tuto' || SES.tab === 'tutoF') return tutoHome(SES.tab === 'tutoF');
   if (SES.tab === 'exos') return exosHome();
-  const flash = SES.tab === 'flash', mats = sesChapters(), sel = new Set(sesSelGet());
-  const refs = sesRefs(), avail = flash ? refs.length : sesCours(refs).length;
+  const flash = SES.tab === 'flash', mats = sesChapters(flash), sel = new Set(sesSelGet());
+  const refs = sesRefs(mats), avail = flash ? refs.length : sesCours(refs).length;
   const N = store.get(flash ? 'sesNF' : 'sesNA', flash ? 20 : 10);
   const saved = store.get('ancrage', null), ok = saved && saved.items.filter(x => x.n >= AN_GOAL).length;
   const seg = (name, cur, opts) => `<div class="seg sm" role="group">${opts.map(([v, l]) => `<button data-${name}="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
@@ -1313,11 +1329,12 @@ function sesHome() {
   app.innerHTML = `<div class="home wrap">
     <nav class="uepick" aria-label="Choisir l’UE">${UES.filter(ueHas).map(u => `<button class="${u === ue ? 'on' : ''}" data-sue="${esc(u)}" aria-pressed="${u === ue}"><i class="dot"></i><b>${esc(u)}</b></button>`).join('')}</nav>
     <div class="hero"><span class="eyebrow">Sessions</span><h2>${flash ? 'Session <em>flash</em>' : 'Session <em>ancrage</em>'}</h2>
-      <p>${flash ? 'Cochez un ou plusieurs chapitres : les questions des annales sont tirées au hasard dans ces chapitres, avec leur correction et la note habituelles.' : `Questions de cours (sans exercices de calcul), en commençant par celles qui reviennent le plus dans les annales. Chaque question doit être réussie ${AN_GOAL} fois pour être ancrée : la liste tourne en boucle jusqu’à ce que tout soit ancré.${anStrict() ? ` Règles renforcées : une erreur remet la question à 0/${AN_GOAL} (il faut ${AN_GOAL} réussites d’affilée), une question ratée ne revient qu’après au moins ${AN_GOAL} autres, et l’ordre des propositions change à chaque passage.` : ''}`}</p></div>
+      <p>${flash ? 'Choisissez d’où viennent les questions (annales, BDQCM, ou les deux mélangés), puis cochez un ou plusieurs chapitres : les questions sont tirées au hasard dans ces chapitres, avec leur correction et la note habituelles.' : `Questions de cours (sans exercices de calcul), en commençant par celles qui reviennent le plus dans les annales. Chaque question doit être réussie ${AN_GOAL} fois pour être ancrée : la liste tourne en boucle jusqu’à ce que tout soit ancré.${anStrict() ? ` Règles renforcées : une erreur remet la question à 0/${AN_GOAL} (il faut ${AN_GOAL} réussites d’affilée), une question ratée ne revient qu’après au moins ${AN_GOAL} autres, et l’ordre des propositions change à chaque passage.` : ''}`}</p></div>
     ${sesTabs()}
     ${!flash && saved && ok < saved.items.length ? `<section class="group"><h3>Session en cours</h3><div class="impask"><div><b>${esc(saved.title)}</b><span>${ok}/${saved.items.length} questions ancrées</span></div><button class="btn orange" id="anResume">Reprendre</button><button class="btn" id="anDrop">Abandonner</button></div></section>` : ''}
     ${!mats.length ? '<p class="note-src">Le classement par chapitre de cette UE n’est pas encore disponible.</p>' : `
     <section class="group"><h3>Réglages</h3><div class="bdqopts">
+      ${flash ? (() => { const av = ueSrcs(ue), cur = sesSrcGet(), L = { a: 'Annales', b: 'BDQCM', e: 'ED' }; return av.length > 1 ? `<div><span class="note-src">Questions</span><div class="seg sm" role="group">${av.map(x => `<button data-ssrc="${x}" class="${cur.includes(x) ? 'on' : ''}" aria-pressed="${cur.includes(x)}">${L[x]}</button>`).join('')}</div></div>` : ''; })() : ''}
       <div><span class="note-src">Nombre de questions</span>${seg('sn', N, flash ? [[10, '10'], [20, '20'], [40, '40'], [60, '60']] : [[5, '5'], [10, '10'], [15, '15'], [20, '20']])}</div>
       ${flash ? `<div><span class="note-src">Mode</span>${seg('smode', mode, [['exam', 'Examen'], ['train', 'Entraînement']])}</div>` : `<div><span class="note-src">Règles</span>${seg('srule', anStrict() ? 1 : 0, [[1, 'Renforcées (essai)'], [0, 'Classiques']])}</div>`}
     </div></section>
@@ -1331,6 +1348,7 @@ function sesHome() {
   bindSesTabs(re);
   app.querySelectorAll('[data-srule]').forEach(b => b.onclick = () => { store.set('anStrict', b.dataset.srule === '1'); re(); });
   app.querySelectorAll('[data-sn]').forEach(b => b.onclick = () => { store.set(flash ? 'sesNF' : 'sesNA', +b.dataset.sn); re(); });
+  app.querySelectorAll('[data-ssrc]').forEach(b => b.onclick = () => { const cur = new Set(sesSrcGet()), x = b.dataset.ssrc; if (cur.has(x)) { if (cur.size > 1) cur.delete(x); } else cur.add(x); store.set('sesSrc', ['a', 'b', 'e'].filter(y => cur.has(y))); re(); });
   app.querySelectorAll('[data-smode]').forEach(b => b.onclick = () => { mode = b.dataset.smode; store.set('mode', mode); re(); });
   app.querySelectorAll('[data-sch]').forEach(b => b.onclick = () => { const [mi, ci] = b.dataset.sch.split('|'), M = mats[+mi], id = chapId(M.nom, M.chapitres[+ci].nom); sel.has(id) ? sel.delete(id) : sel.add(id); sesSelSet([...sel]); re(); });
   app.querySelectorAll('[data-sall]').forEach(b => b.onclick = () => { const M = mats[+b.dataset.sall], ids = M.chapitres.map(C => chapId(M.nom, C.nom)), all = ids.every(i => sel.has(i)); ids.forEach(i => all ? sel.delete(i) : sel.add(i)); sesSelSet([...sel]); re(); });

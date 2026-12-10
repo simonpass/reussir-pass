@@ -1,6 +1,10 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-10', date: '10 décembre', points: [
+    'Session flash : tu peux maintenant mélanger les annales et les BDQCM (et les ED en UE2). Choisis « Annales », « BDQCM » ou les deux dans les réglages, puis coche tes chapitres.',
+    'Toutes les questions des BDQCM sont rangées dans les chapitres, comme les annales.'
+  ] },
   { id: '2026-12-08b', date: '8 décembre', points: [
     'Vérification complète du site : toutes les épreuves, banques, chapitres et modèles 3D ont été testés.',
     'Fiches d’ED de chimie organique : le bouton « au hasard » tire maintenant les exercices.',
