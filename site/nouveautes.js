@@ -1,6 +1,10 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-10c', date: '10 décembre (soir)', points: [
+    'UE3 : les ED de biostatistiques sont en ligne (8 fiches, 65 questions corrigées : probabilités et intervalles, tests d’hypothèses, corrélation, essais cliniques, tests diagnostiques et épidémiologie, IA). Ils sont aussi dans la session flash (choisis « ED »).',
+    'Cahier d’erreurs simplifié : tes questions ratées, rangées par chapitre, et un bouton « Refaire mes erreurs ». Une question réussie sort du cahier.'
+  ] },
   { id: '2026-12-10b', date: '10 décembre', points: [
     'Bilan par chapitre à la fin de chaque copie (annales, banques, sessions) : ce que tu ne sais pas, ce qui est fragile, ce que tu n’as pas assez travaillé, avec un bouton « Retravailler » pour chaque chapitre.',
     'Nouveau : le Cahier d’erreurs (menu). Chaque question ratée y arrive toute seule avec ta réponse. Note pourquoi tu t’es trompé et ce qu’il faut retenir ; l’erreur revient le lendemain, puis à 3, 7, 15 et 30 jours.'
