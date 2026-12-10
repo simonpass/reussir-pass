@@ -286,6 +286,43 @@ td.dis-no { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .ansrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
 .chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 99px; padding: 4px 12px; min-height: 36px; min-width: 40px; font-weight: 700; transition: background-color .12s, transform .08s; }
 .chip.on { background: var(--ok); color: #fff; border-color: var(--ok); }
+/* bilan par chapitre (copie corrigée) et cahier d'erreurs */
+.chbil { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; box-shadow: var(--shadow); }
+.chbil h2 { margin: 0 0 4px; }
+.chlead { margin: 0 0 10px; }
+.chrow { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.chrow .chn { min-width: 0; display: flex; flex-direction: column; }
+.chrow .chn b { overflow-wrap: anywhere; }
+.chbar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+.chbar i { display: block; height: 100%; background: var(--ok); }
+.chrow.mid .chbar i { background: var(--mid); } .chrow.bad .chbar i { background: var(--bad); }
+.chsc { font-weight: 700; font-variant-numeric: tabular-nums; }
+.chv { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+.chrow.mid .chv { background: var(--mid-soft); color: var(--mid); } .chrow.bad .chv { background: var(--bad-soft); color: var(--bad); }
+@media (max-width: 560px) { .chrow { grid-template-columns: minmax(0, 1fr) auto auto; } .chrow .chn { grid-column: 1 / -1; } .chrow .chbar { grid-column: 1 / 2; } }
+.chbox { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--mid-soft); border: 1px solid color-mix(in srgb, var(--mid) 35%, transparent); display: grid; gap: 8px; }
+.chbh { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.chcauses { display: flex; flex-wrap: wrap; gap: 6px; }
+.chbox textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); resize: vertical; }
+.chstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.chst { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.chst b { font-size: 1.6rem; line-height: 1.1; }
+.chst span { color: var(--muted); font-size: .85rem; }
+.chcausebars { display: grid; gap: 6px; margin-bottom: 14px; }
+.chcb { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) 2.5em; gap: 10px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; color: var(--fg); font: inherit; }
+.chcb.on { border-color: var(--brand); background: var(--sel); }
+.chcb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chcb i { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.chcb s { display: block; height: 100%; background: var(--bad); text-decoration: none; }
+.chcb b { text-align: right; }
+.chfil { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chcard { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; display: grid; gap: 8px; min-width: 0; }
+.chch { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.chtag { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--sel); color: var(--brand); }
+.chstem { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chmemo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--mid-soft); border-radius: 10px; padding: 8px 10px; }
+.chact { display: flex; flex-wrap: wrap; gap: 8px; }
+.uepick button small { margin-left: 6px; font-size: .72rem; font-weight: 700; background: var(--bad); color: #fff; border-radius: 99px; padding: 0 6px; }
 .linkbtn { background: transparent; border: 0; color: var(--bad); text-decoration: underline; font-size: 14px; min-height: 36px; }
 .figrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .btn.sm { min-height: 36px; padding: 6px 12px; font-size: 14px; }
@@ -1016,6 +1053,7 @@ function home() {
   if (view === 'cal') return planHome();
   if (view === 'dem') return demHome();
   if (view === 'ses') return sesHome();
+  if (view === 'cahier') return cahierHome();
   $('#menuBtn').hidden = true; $('#homeBtn').hidden = true; $('#subbar').hidden = true;
   $('#barTitle').textContent = `Annales ${ue}`;
   document.documentElement.dataset.ue = ue;
@@ -1557,13 +1595,13 @@ function anRender() {
   }));
   const sv = $('#anSave'); if (sv) sv.onclick = () => {
     const r = grade(q, AN.sel); AN.res = r || { pts: 0, dis: 0 };
-    recordResult(it.e, it.k, r);
+    recordResult(it.e, it.k, r, AN.sel);
     if (r && r.pts >= 1) it.n = Math.min(AN_GOAL, it.n + 1);   // classique : une erreur ne fait pas progresser mais n'efface rien
     else if (strict) it.n = 0;                                  // renforcé : une erreur remet à 0
     AN.turn = (AN.turn || 0) + 1; it.at = AN.turn;
     AN.last = AN.cur; anSave(); const y = window.scrollY; anRender(); window.scrollTo(0, y);
   };
-  const hzb = $('#anHz'); if (hzb) hzb.onclick = () => { it.n = 0; AN.hz = true; const H = hasardSet(); H[it.e + '#' + it.k] = Date.now(); store.set('hasard', H); anSave(); const y = window.scrollY; anRender(); window.scrollTo(0, y); };
+  const hzb = $('#anHz'); if (hzb) hzb.onclick = () => { it.n = 0; AN.hz = true; const H = hasardSet(); H[it.e + '#' + it.k] = Date.now(); store.set('hasard', H); cahierRecord(it.e, it.k, { pts: 0 }, AN.sel); { const CC = cahierAll(), cid = it.e + '#' + it.k; if (CC[cid] && !CC[cid].cause) { CC[cid].cause = 'hasard'; store.set('cahier', CC); } } anSave(); const y = window.scrollY; anRender(); window.scrollTo(0, y); };
   const al = $('#anList'); if (al) al.onclick = () => anReview(-1);
   const nb = $('#anNext'); if (nb) nb.onclick = () => { AN.sel = []; AN.res = null; AN.hz = false; AN.perm = null; const nx = anNext(); if (nx >= 0) AN.cur = nx; anSave(); anRender(); };
   app.querySelectorAll('#anq .figs img').forEach(img => img.onclick = () => zoom(img.src));
@@ -1645,6 +1683,7 @@ function todayHome() {
   const dem = demAll().filter(d => d.status === 'prête' && !d.seen);
   const hist = store.get('hist', {}), notes = Object.entries(hist).filter(([id]) => byId[id]).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 3);
   const noires = noiresRefs(ue).length;
+  cahierSeed(); const chDue = cahierDue(ue).length;
   const J = store.get('jours', {}), days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, J[isoD(d)] || 0]; });
   const hasJ = days.some(x => x[1] > 0), mx = Math.max(1, ...days.map(x => x[1]));
   const card = (id, title, body, btn) => `<div class="exam td-card"><span class="t">${title}</span>${body}<span><button class="btn" id="${id}">${btn}</button></span></div>`;
@@ -1667,6 +1706,7 @@ function todayHome() {
     <section class="group"><h3>Résultats</h3><div class="cards">
       ${card('tdNotes', 'Dernières notes', notes.length ? notes.map(([id, h]) => `<span class="m">${esc(byId[id].title)} : <span class="best">${fmt(h.last)}/20</span></span>`).join('') : '<span class="m">Aucune épreuve faite.</span>', notes.length ? 'Annales' : 'Faire une épreuve')}
       ${card('tdCp', 'Mes copies', `<span class="m">${(store.get('copies', [])).length ? pl(store.get('copies', []).length, 'copie') + ' corrigée' + (store.get('copies', []).length > 1 ? 's' : '') + ' à relire.' : 'Vos copies corrigées s’enregistreront ici.'}</span>`, 'Voir')}
+      ${card('tdCh', 'Cahier d’erreurs · ' + esc(ue), `<span class="m">${chDue ? pl(chDue, 'erreur') + ' à revoir aujourd’hui.' : 'Rien à revoir aujourd’hui.'}</span>`, chDue ? 'Revoir' : 'Ouvrir')}
       ${card('tdNo', 'Bêtes noires · ' + esc(ue), `<span class="m">${noires ? pl(noires, 'question') + ' ratée' + (noires > 1 ? 's.' : '.') : 'Aucune question ratée.'}</span>`, noires && anStrict() ? 'Les retravailler' : 'S’entraîner')}
       <div class="exam td-card"><span class="t">7 derniers jours</span>${hasJ ? `<div class="td-week">${days.map(([d, n]) => `<div><i style="height:${Math.round(n / mx * 100)}%"></i><b>${n}</b><small>${esc(d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 3))}</small></div>`).join('')}</div><span class="m">Questions faites par jour.</span>` : '<span class="m">Pas encore d’historique : il se remplit dès votre prochaine question.</span>'}</div>
     </div></section></div>`;
@@ -1678,6 +1718,7 @@ function todayHome() {
   on('tdDem', () => goView('dem'));
   on('tdCal', () => goView('cal'));
   on('tdNotes', () => goView('annales'));
+  on('tdCh', () => goView('cahier'));
   on('tdNo', () => noires && anStrict() ? goView('ses', 'noires') : goView('bdq'));
   app.querySelectorAll('[data-tddone]').forEach(b => b.onclick = () => { const L = planAll(), p = L.find(x => x.id === b.dataset.tddone); if (p) { p.done = !p.done; store.set('plan', L); } todayHome(); });
   app.querySelectorAll('[data-tdgo]').forEach(b => b.onclick = () => { const p = planAll().find(x => x.id === b.dataset.tdgo); if (!p) return; if (p.ue && UES.includes(p.ue)) { ue = p.ue; store.set('ue', ue); } if (p.kind === 'sesF' || p.kind === 'sesA') goView('ses', p.kind === 'sesF' ? 'flash' : 'ancrage'); else goView(p.kind); });
@@ -1692,6 +1733,7 @@ const NAV = [
   ['m3d', 'Modèles 3D', 'Embryologie, 4 semaines', '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>'],
   ['histo', 'Coupes', 'Reconnaître la coupe', '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="14" r="2.5"/><circle cx="14.5" cy="7.5" r="1"/>'],
   ['ses', 'Sessions', 'Session flash, session ancrage', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+  ['cahier', 'Cahier d’erreurs', 'Mes erreurs, pourquoi, à retenir', '<path d="M5 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2z"/><path d="M9 8l6 6M15 8l-6 6"/>'],
   ['fc', 'Flashcards', 'Répétition espacée', '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'],
   ['dem', 'Mes demandes', 'Flashcards, QCM, fiches sur mesure', '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'],
   ['cal', 'Planning', 'Calendrier de révision', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>']
@@ -2387,14 +2429,151 @@ function newSession(examId, title, qs, intro) {
   return { v: 2, examId, title, qs, intro: intro || '', mode, draft: {}, saved: {}, revealed: {}, t0: Date.now(), elapsed: 0 };
 }
 /* suivi par question, sur cet appareil : dernier score et nombre de passages */
-function recordResult(eid, k, r) {
+function recordResult(eid, k, r, sel) {
   if (!r) return;
+  cahierRecord(eid, k, r, sel);
   const all = store.get('qres', {});
   const id = eid + '#' + k, prev = all[id] || { n: 0 };
   all[id] = { p: r.pts, n: prev.n + 1, t: Date.now(), w: (prev.w || 0) + (r.pts < 1 ? 1 : 0) };
   store.set('qres', all);
   const J = store.get('jours', {}), dk = isoD(new Date()); J[dk] = (J[dk] || 0) + 1;
   Object.keys(J).forEach(k => { if (Date.now() - parseD(k) > 60 * DAY) delete J[k]; }); store.set('jours', J);
+}
+/* ---------- Chapitre d'une question (classement BDQ : annales dans BDQ.q, banques BDQCM/ED dans BDQ.qb, imports via q.bdq) ---------- */
+function chapOf(eid, k) {
+  const e = byId[eid]; if (!e) return null;
+  const u = ueOf(e), B = (window.BDQ || {})[u] || {}, key = eid + '#' + k, q = findQ(eid, k);
+  const c = (B.q || {})[key] || (B.qb || {})[key] || (q && Array.isArray(q.bdq) ? q.bdq : null);
+  return c ? { u, m: c[0], c: c[1] } : null;
+}
+const CHREFS = {};
+function chapRefs(u, c) {
+  if (!CHREFS[u]) {
+    const B = (window.BDQ || {})[u] || {}, X = {};
+    Object.entries(Object.assign({}, B.qb, B.q)).forEach(([key, v]) => { const i = key.lastIndexOf('#'), e = key.slice(0, i), k = +key.slice(i + 1), q = findQ(e, k); if (q && scorable(q)) (X[v[1]] = X[v[1]] || []).push([e, k]); });
+    CHREFS[u] = X;
+  }
+  return CHREFS[u][c] || [];
+}
+/* questions d'un chapitre à retravailler : ratées d'abord, puis jamais faites, puis les autres */
+function chapWork(u, c, n) {
+  const qres = store.get('qres', {}), R = chapRefs(u, c), st = r => { const x = qres[r[0] + '#' + r[1]]; return !x ? 1 : x.p < 1 ? 0 : 2; };
+  return shuffle(R.slice()).sort((a, b) => st(a) - st(b)).slice(0, n || 20);
+}
+/* Bilan par chapitre d'une copie : réussite de la session par chapitre + part du chapitre déjà travaillée (toutes sessions confondues) */
+function chapBilan(rows, qs) {
+  const G = {};
+  rows.forEach(({ r, i }) => { if (!r) return; const ch = chapOf(qs[i][0], qs[i][1]); if (!ch) return; const id = ch.u + '\u0001' + ch.c; const g = G[id] = G[id] || { u: ch.u, m: ch.m, c: ch.c, n: 0, pts: 0 }; g.n++; g.pts += r.pts; });
+  const L = Object.values(G); if (!L.length) return { L, html: '' };
+  const qres = store.get('qres', {}), multiU = new Set(L.map(g => g.u)).size > 1;
+  L.forEach(g => { const R = chapRefs(g.u, g.c); g.tot = R.length; g.vu = R.filter(([e, k]) => qres[e + '#' + k]).length; g.rate = g.pts / g.n; g.cov = g.tot ? g.vu / g.tot : 1; g.v = g.rate < .5 ? ['bad', 'Pas su'] : g.rate < .8 ? ['mid', 'Fragile'] : ['ok', 'Acquis']; g.peu = g.tot >= 10 && g.cov < .3; });
+  L.sort((a, b) => a.rate - b.rate || a.cov - b.cov);
+  const weak = L.filter(g => g.rate < .8), peu = L.filter(g => g.rate >= .8 && g.peu);
+  const nm = g => (multiU ? g.u + ' · ' : '') + g.c;
+  const lead = weak.length ? `À retravailler en priorité : <b>${weak.slice(0, 3).map(g => esc(nm(g))).join('</b>, <b>')}</b>.` : 'Tous les chapitres de cette copie sont réussis à 80 % ou plus.';
+  const lead2 = peu.length ? ` Pas encore assez travaillé : <b>${peu.slice(0, 3).map(g => esc(nm(g))).join('</b>, <b>')}</b>.` : '';
+  const html = `<section class="chbil"><h2>Bilan par chapitre</h2><p class="chlead">${lead}${lead2}</p>
+    ${L.map((g, j) => `<div class="chrow ${g.v[0]}"><div class="chn"><b>${esc(nm(g))}</b><span class="note-src">${g.peu ? `Peu travaillé : tu as vu ${g.vu} question${g.vu > 1 ? 's' : ''} sur ${g.tot} de ce chapitre.` : g.tot ? `Déjà vu : ${g.vu}/${g.tot} questions du chapitre.` : ''}</span></div>
+      <div class="chbar"><i style="width:${Math.round(g.rate * 100)}%"></i></div><span class="chsc">${fmt(g.pts)}/${g.n}</span><span class="chv">${g.v[1]}</span>
+      ${g.rate < .8 || g.peu ? `<button class="btn sm blue" data-chw="${j}">Retravailler</button>` : '<span></span>'}</div>`).join('')}</section>`;
+  return { L, html };
+}
+
+/* ---------- Cahier d'erreurs (clé ue4:cahier, id = épreuve#rang) : toute question ratée y entre seule, avec la dernière réponse fausse.
+   On note pourquoi on s'est trompé et ce qu'il faut retenir. Révision espacée : une erreur revient le lendemain, puis après 3, 7, 15 et 30 jours
+   si elle est réussie à chaque fois (réussie 5 fois de suite à l'échéance = « maîtrisée ») ; une nouvelle erreur la remet au début. ---------- */
+const CH_CAUSES = [['sais', 'Je ne savais pas'], ['conf', 'Confusion entre notions'], ['piege', 'Piège de l’énoncé'], ['inat', 'Inattention'], ['calc', 'Erreur de calcul'], ['hasard', 'Répondu au hasard']];
+const CH_GAPS = [1, 3, 7, 15, 30];
+const cahierAll = () => store.get('cahier', {});
+function cahierRecord(eid, k, r, sel) {
+  if (!r) return;
+  const C = cahierAll(), id = eid + '#' + k, e = C[id], now = Date.now();
+  if (r.pts < 1) C[id] = Object.assign({ cause: '', note: '', t0: now }, e, { n: ((e && e.n) || 0) + 1, t: now, box: 0, due: now + DAY, sel: sel && sel.length ? sel.slice() : (e && e.sel) || null, ok: false });
+  else if (e && !e.ok && e.due <= now) { e.box = (e.box || 0) + 1; e.t = now; if (e.box >= CH_GAPS.length) e.ok = true; else e.due = now + CH_GAPS[e.box] * DAY; }
+  else return;
+  store.set('cahier', C);
+}
+/* première ouverture : les questions déjà ratées (et celles marquées « au hasard ») entrent dans le cahier, à revoir tout de suite */
+function cahierSeed() {
+  if (store.get('cahierSeed', false)) return;
+  const C = cahierAll(), qres = store.get('qres', {}), hz = hasardSet(), now = Date.now();
+  Object.keys(Object.assign({}, qres, hz)).forEach(id => { const r = qres[id]; if (C[id] || !(hz[id] || (r && r.p < 1))) return; C[id] = { cause: hz[id] ? 'hasard' : '', note: '', t0: (r && r.t) || now, t: (r && r.t) || now, n: (r && r.w) || 1, box: 0, due: now, sel: null, ok: false }; });
+  store.set('cahier', C); store.set('cahierSeed', true);
+}
+const cahierDue = u => { const C = cahierAll(), now = Date.now(); return Object.keys(C).filter(id => { const x = C[id]; if (x.ok || x.due > now) return false; const e = byId[id.slice(0, id.lastIndexOf('#'))]; return e && (!u || ueOf(e) === u); }); };
+const refOf = id => { const i = id.lastIndexOf('#'); return [id.slice(0, i), +id.slice(i + 1)]; };
+/* encadré « cahier d'erreurs » sous une question ratée : cause + « à retenir » */
+function cahierBox(id) {
+  const x = cahierAll()[id]; if (!x) return '';
+  return `<div class="chbox" data-chq="${esc(id)}"><div class="chbh"><b>Cahier d’erreurs</b><span class="note-src">Pourquoi tu t’es trompé ?</span></div>
+    <div class="chcauses">${CH_CAUSES.map(([c, l]) => `<button class="chip${x.cause === c ? ' on' : ''}" data-cause="${c}">${l}</button>`).join('')}</div>
+    <textarea rows="2" placeholder="À retenir : la règle en une phrase, pour ne plus refaire l’erreur">${esc(x.note || '')}</textarea>
+    <span class="note-src chsaved" hidden>Enregistré dans ton cahier d’erreurs</span></div>`;
+}
+function bindCahierBoxes(root, after) {
+  root.querySelectorAll('.chbox').forEach(bx => {
+    const id = bx.dataset.chq, ok = () => { const s = bx.querySelector('.chsaved'); s.hidden = false; clearTimeout(bx._t); bx._t = setTimeout(() => { s.hidden = true; }, 1500); };
+    bx.querySelectorAll('[data-cause]').forEach(b => b.onclick = () => { const C = cahierAll(); if (!C[id]) return; C[id].cause = C[id].cause === b.dataset.cause ? '' : b.dataset.cause; store.set('cahier', C); bx.querySelectorAll('[data-cause]').forEach(o => o.classList.toggle('on', o.dataset.cause === C[id].cause)); ok(); if (after) after(); });
+    const ta = bx.querySelector('textarea'); ta.onchange = () => { const C = cahierAll(); if (!C[id]) return; C[id].note = ta.value.trim(); store.set('cahier', C); ok(); if (after) after(); };
+  });
+}
+let CHV = { f: null, cause: '', chap: '', open: null, max: 40 };
+function cahierHome() {
+  $('#menuBtn').hidden = true; $('#homeBtn').hidden = true; $('#subbar').hidden = true;
+  $('#barTitle').textContent = 'Cahier d’erreurs'; document.documentElement.dataset.ue = ue; const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+  cahierSeed();
+  const C = cahierAll(), now = Date.now(), ueN = {};
+  const all = Object.entries(C).map(([id, x]) => { const [e, k] = refOf(id), ex = byId[e], q = ex && findQ(e, k); if (!q) return null; const u = ueOf(ex); ueN[u] = (ueN[u] || 0) + (x.ok ? 0 : 1); return { id, e, k, q, x, ex, u }; }).filter(Boolean);
+  const mine = all.filter(it => it.u === ue); mine.forEach(it => { it.ch = chapOf(it.e, it.k); });
+  const open = mine.filter(it => !it.x.ok), due = open.filter(it => it.x.due <= now), done = mine.filter(it => it.x.ok);
+  const cc = {}; open.forEach(it => { const c = it.x.cause || ''; cc[c] = (cc[c] || 0) + 1; });
+  const chc = {}; open.forEach(it => { const c = it.ch ? it.ch.c : 'Sans chapitre'; chc[c] = (chc[c] || 0) + 1; });
+  const topCh = Object.entries(chc).sort((a, b) => b[1] - a[1]);
+  const F = CHV.f || (due.length ? 'due' : 'open');
+  let list = F === 'due' ? due : F === 'open' ? open : F === 'ok' ? done : mine;
+  if (CHV.cause) list = list.filter(it => (it.x.cause || 'none') === CHV.cause);
+  if (CHV.chap) list = list.filter(it => (it.ch ? it.ch.c : 'Sans chapitre') === CHV.chap);
+  list = list.slice().sort((a, b) => F === 'due' ? a.x.due - b.x.due : b.x.t - a.x.t);
+  const mx = Math.max(1, ...Object.values(cc)), causeL = Object.fromEntries(CH_CAUSES);
+  const when = x => x.ok ? 'Maîtrisée' : x.due <= now ? 'À revoir aujourd’hui' : `À revoir dans ${Math.ceil((x.due - now) / DAY)} j`;
+  const seg = (name, cur, opts) => `<div class="seg sm" role="group">${opts.map(([v, l]) => `<button data-${name}="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const ues = UES.filter(u => ueN[u] !== undefined || u === ue);
+  app.innerHTML = `<div class="home wrap">
+    <nav class="uepick" aria-label="Choisir l’UE">${ues.map(u => `<button class="${u === ue ? 'on' : ''}" data-cue="${esc(u)}" aria-pressed="${u === ue}"><i class="dot"></i><b>${esc(u)}</b>${ueN[u] ? `<small>${ueN[u]}</small>` : ''}</button>`).join('')}</nav>
+    <div class="hero"><span class="eyebrow">Mes erreurs</span><h2>Cahier <em>d’erreurs</em></h2>
+      <p>Chaque question ratée arrive ici toute seule, avec ta réponse. Note pourquoi tu t’es trompé et ce qu’il faut retenir. L’erreur revient le lendemain, puis après 3, 7, 15 et 30 jours : réussie à chaque fois, elle passe en « maîtrisée ». Une nouvelle erreur la remet au début.</p></div>
+    <section class="group"><div class="chstats">
+      <div class="chst"><b>${due.length}</b><span>à revoir aujourd’hui</span></div><div class="chst"><b>${open.length}</b><span>erreurs en cours</span></div><div class="chst"><b>${done.length}</b><span>maîtrisées</span></div>
+    </div>${due.length ? `<div class="impask"><div><b>${pl(due.length, 'erreur')} à revoir aujourd’hui</b><span>${esc(ue)} · ${due.length > 40 ? 'les 40 plus anciennes' : 'toutes'}, dans le désordre</span></div><button class="btn orange" id="chGo">Revoir maintenant</button></div>` : ''}</section>
+    ${open.length ? `<section class="group"><h3>Pourquoi je me trompe</h3><div class="chcausebars">${[...CH_CAUSES.map(c => c[0]), ''].filter(c => cc[c]).map(c => `<button class="chcb${CHV.cause === (c || 'none') ? ' on' : ''}" data-fcause="${c || 'none'}"><span>${c ? causeL[c] : 'Pas encore renseigné'}</span><i><s style="width:${Math.round(cc[c] / mx * 100)}%"></s></i><b>${cc[c]}</b></button>`).join('')}</div>
+      <h3>Où je me trompe le plus</h3><div class="chcausebars">${topCh.slice(0, 6).map(([c, n]) => `<button class="chcb${CHV.chap === c ? ' on' : ''}" data-fchap="${esc(c)}"><span>${esc(c)}</span><i><s style="width:${Math.round(n / topCh[0][1] * 100)}%"></s></i><b>${n}</b></button>`).join('')}</div></section>` : ''}
+    <section class="group"><h3>Mes erreurs</h3><div class="bdqopts">
+      <div>${seg('cf', F, [['due', 'À revoir'], ['open', 'En cours'], ['ok', 'Maîtrisées'], ['all', 'Toutes']])}</div>
+      ${CHV.cause || CHV.chap ? `<div class="chfil">${CHV.cause ? `<span class="chip on">${esc(CHV.cause === 'none' ? 'Pas encore renseigné' : causeL[CHV.cause])}</span>` : ''}${CHV.chap ? `<span class="chip on">${esc(CHV.chap)}</span>` : ''}<button class="btn sm" id="chClr">Enlever le filtre</button>${CHV.chap && list.length ? `<button class="btn sm blue" id="chChap">Refaire ces ${list.length > 40 ? 40 : list.length} questions</button>` : ''}</div>` : ''}
+    </div>
+    ${list.length ? list.slice(0, CHV.max).map(it => { const o = CHV.open === it.id, r = it.x.sel ? grade(it.q, it.x.sel) : null; return `<article class="chcard${o ? ' open' : ''}">
+      <div class="chch"><span class="chtag">${esc(it.ch ? it.ch.c : 'Sans chapitre')}</span><span class="note-src">${esc(it.ex.title)} · Q${it.q.num ?? it.k + 1} · ratée ${it.x.n} fois · ${when(it.x)}</span></div>
+      <div class="chstem">${esc(((it.q.context ? it.q.context + ' ' : '') + (it.q.stem || '')).slice(0, o ? 4000 : 220))}${!o && ((it.q.context || '') + (it.q.stem || '')).length > 220 ? '…' : ''}</div>
+      ${!o && (it.x.cause || it.x.note) ? `<div class="chmemo">${it.x.cause ? `<span class="chip on">${esc(causeL[it.x.cause] || '')}</span>` : ''}${it.x.note ? `<span><b>À retenir :</b> ${esc(it.x.note)}</span>` : ''}</div>` : ''}
+      ${o ? `${figHtml(it.q.figures)}${it.x.sel ? '' : '<p class="note-src">Ta réponse de l’époque n’a pas été gardée : voici la correction.</p>'}${correctionHtml(it.q, it.x.sel || [], r)}${cahierBox(it.id)}` : ''}
+      <div class="chact"><button class="btn sm ${o ? '' : 'blue'}" data-copen="${esc(it.id)}">${o ? 'Fermer' : 'Voir la correction'}</button><button class="btn sm orange" data-credo="${esc(it.id)}">Refaire</button><button class="btn sm ghost" data-cdel="${esc(it.id)}">Retirer</button></div></article>`; }).join('') + (list.length > CHV.max ? `<button class="btn block" id="chMore">Afficher plus (${list.length - CHV.max} de plus)</button>` : '')
+      : `<p class="note-src">${mine.length ? 'Rien dans cette liste.' : 'Aucune erreur pour l’instant dans cette UE : elles arriveront ici dès ta prochaine question ratée.'}</p>`}
+    </section></div>`;
+  const re = () => { const y = window.scrollY; cahierHome(); window.scrollTo(0, y); };
+  app.querySelectorAll('[data-cue]').forEach(b => b.onclick = () => { ue = b.dataset.cue; store.set('ue', ue); CHV.cause = ''; CHV.chap = ''; cahierHome(); });
+  app.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CHV.f = b.dataset.cf; CHV.max = 40; re(); });
+  app.querySelectorAll('[data-fcause]').forEach(b => b.onclick = () => { CHV.cause = CHV.cause === b.dataset.fcause ? '' : b.dataset.fcause; if (F === 'due') CHV.f = 'open'; re(); });
+  app.querySelectorAll('[data-fchap]').forEach(b => b.onclick = () => { CHV.chap = CHV.chap === b.dataset.fchap ? '' : b.dataset.fchap; if (F === 'due') CHV.f = 'open'; re(); });
+  const clr = $('#chClr'); if (clr) clr.onclick = () => { CHV.cause = ''; CHV.chap = ''; re(); };
+  const more = $('#chMore'); if (more) more.onclick = () => { CHV.max += 40; re(); };
+  const go = $('#chGo'); if (go) go.onclick = () => startList(`Cahier d’erreurs · à revoir · ${ue}`, shuffle(due.slice().sort((a, b) => a.x.due - b.x.due).slice(0, 40)).map(it => [it.e, it.k]));
+  const cch = $('#chChap'); if (cch) cch.onclick = () => startList(`Cahier d’erreurs · ${CHV.chap}`, shuffle(list.slice(0, 40)).map(it => [it.e, it.k]));
+  app.querySelectorAll('[data-copen]').forEach(b => b.onclick = () => { CHV.open = CHV.open === b.dataset.copen ? null : b.dataset.copen; re(); });
+  app.querySelectorAll('[data-credo]').forEach(b => b.onclick = () => startList('Cahier d’erreurs · une question', [refOf(b.dataset.credo)]));
+  app.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => confirmBox('Retirer cette erreur du cahier ?', 'Elle ne reviendra plus en révision (elle reviendra si tu la rates de nouveau).', 'Retirer', () => { const C = cahierAll(); delete C[b.dataset.cdel]; store.set('cahier', C); re(); }));
+  app.querySelectorAll('.figs img').forEach(img => img.onclick = () => zoom(img.src));
+  bindCahierBoxes(app);
+  window.scrollTo(0, window.scrollY);
 }
 function revisionSets() {
   const all = store.get('qres', {});
@@ -2541,7 +2720,7 @@ function bindCard(i) {
     if (!(S.saved[key(i)] || []).length) { toast('Cochez au moins un item'); return; }
     S.revealed[key(i)] = true; rerenderCard(i, true);
     const nc = $('#q' + i), r = grade(q, S.saved[key(i)]);
-    recordResult(S.qs[i][0], S.qs[i][1], r);
+    recordResult(S.qs[i][0], S.qs[i][1], r, S.saved[key(i)]);
     if (r && r.pts === 0) nc.classList.add('shake');
     nc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     refreshRail(); persist();
@@ -2734,10 +2913,11 @@ function renderCorrection(done) {
     const q = findQ(pair[0], pair[1]);
     const r = grade(q, done.saved[key(i)]);
     if (r) { pts += r.pts; max += 1; }
-    if (r && !done._old && !(done.mode === 'train' && done.revealed[key(i)])) recordResult(pair[0], pair[1], r);
+    if (r && !done._old && !(done.mode === 'train' && done.revealed[key(i)])) recordResult(pair[0], pair[1], r, done.saved[key(i)]);
     return { q, r, i };
   });
   const note = max ? pts / max * 20 : 0;
+  const CB = chapBilan(rows, done.qs);
   if (!done._old) { const L = store.get('copies', []); L.unshift({ at: Date.now(), note, title: done.title, examId: done.examId, qs: done.qs, saved: done.saved, revealed: done.revealed || {}, mode: done.mode, elapsed: done.elapsed, intro: done.intro || '' }); store.set('copies', L.slice(0, 60)); }
   if (done.examId !== 'mix' && !done._old) {
     const hist = store.get('hist', {});
@@ -2757,6 +2937,7 @@ function renderCorrection(done) {
     </aside>
     <main class="main">
       <div class="scorehead"><span class="big">${fmt(note)} <small>/20</small></span><span class="s">${fmt(pts)} point${pts > 1 ? 's' : ''} sur ${max} question${max > 1 ? 's' : ''} notée${max > 1 ? 's' : ''}</span><span class="s">${rows.filter(x => x.r && x.r.pts >= 1).length} parfaites · ${rows.filter(x => x.r && x.r.pts > 0 && x.r.pts < 1).length} partielles · ${rows.filter(x => x.r && x.r.pts === 0).length} à zéro</span></div>
+      ${CB.html}
       <h2>Questions isolées</h2>
       ${done.intro ? `<div class="intro">${esc(done.intro)}</div>` : ''}
       ${rows.map(({ q, r, i }) => `<article class="q r-${cls(r)}" id="q${i}">
@@ -2764,10 +2945,12 @@ function renderCorrection(done) {
         <div class="qb">${srcLabel(i) ? `<div class="note-src">${esc(srcLabel(i))}</div>` : ''}
           ${q.context ? `<div class="ctx">${esc(q.context)}</div>` : ''}
           <div class="stem">${esc(q.stem)}</div>${figHtml(q.figures)}
-          ${correctionHtml(q, done.saved[key(i)], r)}</div></article>`).join('')}
+          ${correctionHtml(q, done.saved[key(i)], r)}${r && r.pts < 1 ? cahierBox(done.qs[i][0] + '#' + done.qs[i][1]) : ''}</div></article>`).join('')}
     </main></div>`;
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { closeRail(); $('#q' + b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   app.querySelectorAll('.figs img').forEach(img => img.onclick = () => zoom(img.src));
+  app.querySelectorAll('[data-chw]').forEach(b => b.onclick = () => { const g = CB.L[+b.dataset.chw]; startList(`À retravailler · ${g.c} · ${g.u}`, chapWork(g.u, g.c, 20)); });
+  bindCahierBoxes(app);
   $('[data-redo]').onclick = () => done.examId === 'mix' ? startList(done.title, done.qs) : startExam(done.examId);
   const w = $('[data-wrong]'); if (w) w.onclick = () => startList(`Mes erreurs · ${done.title}`, wrong);
   $('[data-home]').onclick = home;

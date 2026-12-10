@@ -1,6 +1,10 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-10b', date: '10 décembre', points: [
+    'Bilan par chapitre à la fin de chaque copie (annales, banques, sessions) : ce que tu ne sais pas, ce qui est fragile, ce que tu n’as pas assez travaillé, avec un bouton « Retravailler » pour chaque chapitre.',
+    'Nouveau : le Cahier d’erreurs (menu). Chaque question ratée y arrive toute seule avec ta réponse. Note pourquoi tu t’es trompé et ce qu’il faut retenir ; l’erreur revient le lendemain, puis à 3, 7, 15 et 30 jours.'
+  ] },
   { id: '2026-12-10', date: '10 décembre', points: [
     'Session flash : tu peux maintenant mélanger les annales et les BDQCM (et les ED en UE2). Choisis « Annales », « BDQCM » ou les deux dans les réglages, puis coche tes chapitres.',
     'Toutes les questions des BDQCM sont rangées dans les chapitres, comme les annales.'
