@@ -1,6 +1,9 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-12', date: '12 décembre', points: [
+    'Séances d’ancrage : tu peux corriger la réponse attendue quand la correction est fausse (« ✎ Corriger la réponse attendue » sous la correction, et dans « Revoir les questions »). Ta réponse est renotée tout de suite : si elle devient juste, la question compte comme réussie.'
+  ] },
   { id: '2026-12-10c', date: '10 décembre (soir)', points: [
     'UE3 : les ED de biostatistiques sont en ligne (8 fiches, 65 questions corrigées : probabilités et intervalles, tests d’hypothèses, corrélation, essais cliniques, tests diagnostiques et épidémiologie, IA). Ils sont aussi dans la session flash (choisis « ED »).',
     'Cahier d’erreurs simplifié : tes questions ratées, rangées par chapitre, et un bouton « Refaire mes erreurs ». Une question réussie sort du cahier.'
