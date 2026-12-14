@@ -1,6 +1,9 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-14', date: '14 décembre', points: [
+    'UE4 : nouvelle annale, l’épreuve terminale 2025-2026 (30 questions corrigées, rangées par chapitre).'
+  ] },
   { id: '2026-12-12', date: '12 décembre', points: [
     'Séances d’ancrage : tu peux corriger la réponse attendue quand la correction est fausse (« ✎ Corriger la réponse attendue » sous la correction, et dans « Revoir les questions »). Ta réponse est renotée tout de suite : si elle devient juste, la question compte comme réussie.'
   ] },
