@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
           formule: o.metadata?.formule ?? 'mensuel',
           statut: actif ? 'active' : o.status === 'past_due' ? 'past_due' : 'canceled',
           fin_periode: fin ? new Date(fin * 1000).toISOString() : null,
-          annulation_prevue: !!o.cancel_at_period_end,
+          annulation_prevue: !!(o.cancel_at_period_end || o.cancel_at),
           stripe_customer: o.customer, stripe_subscription: o.id,
         });
       }

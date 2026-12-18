@@ -42,7 +42,7 @@
   /* ---------- abonnement (voir supabase/abonnements.sql et acces.js) ---------- */
   async function loadAbo() {
     if (!user) { abo = null; return; }
-    if (PAY) { await isAdmin(); const { data } = await sb.from('abonnements').select('formule, statut, fin_periode, annulation_prevue, stripe_customer').eq('user_id', user.id).maybeSingle(); abo = data || null; }
+    if (PAY) { const ad = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle(); admin = !!(ad && ad.data); const { data } = await sb.from('abonnements').select('formule, statut, fin_periode, annulation_prevue, stripe_customer').eq('user_id', user.id).maybeSingle(); abo = data || null; }
   }
   function acces() {
     if (!PAY) return { full: true, raison: 'libre' };
