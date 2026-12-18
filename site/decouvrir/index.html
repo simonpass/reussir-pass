@@ -3,69 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS</title>
-<meta name="description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d1b18%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-family=%27Georgia,serif%27 font-size=%2742%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23fbf9f4%27%3ER%3C/text%3E%3C/svg%3E">
-<link rel="canonical" href="https://reussir-pass.fr/prototype/">
+<title>Réussir PASS : annales corrigées, ancrage, flashcards et 3D pour le PASS</title>
+<meta name="description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS de Lyon-Est.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b6e7a%27/%3E%3Cpath d=%27M6 34h14l5-10 8 22 6-26 5 14h14%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://reussir-pass.fr/decouvrir/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Réussir PASS">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS">
-<meta property="og:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
-<meta property="og:url" content="https://reussir-pass.fr/prototype/">
-<meta property="og:image" content="https://reussir-pass.fr/prototype/img/appli-ancrage.webp">
+<meta property="og:title" content="Réussir PASS : annales corrigées, ancrage, flashcards et 3D pour le PASS">
+<meta property="og:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS de Lyon-Est.">
+<meta property="og:url" content="https://reussir-pass.fr/decouvrir/">
+<meta property="og:image" content="https://reussir-pass.fr/decouvrir/img/appli-ancrage.webp">
 <meta property="og:image:alt" content="Une session d’ancrage dans l’appli Réussir PASS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS">
-<meta name="twitter:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
-<meta name="twitter:image" content="https://reussir-pass.fr/prototype/img/appli-ancrage.webp">
+<meta name="twitter:title" content="Réussir PASS : annales corrigées, ancrage, flashcards et 3D pour le PASS">
+<meta name="twitter:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS de Lyon-Est.">
+<meta name="twitter:image" content="https://reussir-pass.fr/decouvrir/img/appli-ancrage.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --paper: #ffffff; --card: #ffffff; --ink: #1c2329; --soft: #55636e; --rule: #d7dee4; --rule-2: #eef2f5;
-  --blue: #1d5d82; --red: #b3362f; --green: #2f7d4f;
-  --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Sans", system-ui, sans-serif;
+  --paper: #ffffff; --card: #ffffff; --wash: #eff5f7; --ink: #0f2a33; --soft: #4b6470; --rule: #d3dee3; --rule-2: #e6eef1;
+  --blue: #0b6e7a; --blue-d: #095560; --red: #c0292f; --green: #2b7a4b;
+  --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ecg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='28' viewBox='0 0 180 28'%3E%3Cpath d='M0 14H34q5-7 10 0H58L62 16 68 2 74 25 78 14H100q7-9 14 0H180' fill='none' stroke='%230b6e7a' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #12171b; --card: #1a2126; --ink: #e6ecf0; --soft: #9aabb6; --rule: #2e3a43; --rule-2: #222c33; --blue: #7fb3d6; --red: #ef7b73; --green: #7cc59a; } }
-:root[data-theme="dark"] { --paper: #12171b; --card: #1a2126; --ink: #e6ecf0; --soft: #9aabb6; --rule: #2e3a43; --rule-2: #222c33; --blue: #7fb3d6; --red: #ef7b73; --green: #7cc59a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0d1a1f; --card: #14252c; --wash: #112228; --ink: #e4eef1; --soft: #9bb3bc; --rule: #26404a; --rule-2: #1c3037; --blue: #4fb3bf; --blue-d: #3a99a5; --red: #ef7b73; --green: #7cc59a; } }
+:root[data-theme="dark"] { --paper: #0d1a1f; --card: #14252c; --wash: #112228; --ink: #e4eef1; --soft: #9bb3bc; --rule: #26404a; --rule-2: #1c3037; --blue: #4fb3bf; --blue-d: #3a99a5; --red: #ef7b73; --green: #7cc59a; }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-.proto { border-bottom: 1px solid var(--rule); font-size: 13px; text-align: center; padding: 7px 12px; color: var(--soft); }
 header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
-header .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
-.logo { font-weight: 700; font-size: 20px; text-decoration: none; margin-right: auto; }
+header .wrap { display: flex; align-items: center; gap: 20px; min-height: 62px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; margin-right: auto; }
+.logo svg { width: 30px; height: 30px; flex: none; }
 .login { font-size: 15px; font-weight: 600; text-decoration: none; } .login:hover { text-decoration: underline; }
 nav a { text-decoration: none; font-size: 15px; color: var(--soft); margin-left: 18px; }
 nav a:hover { color: var(--ink); text-decoration: underline; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--rule-2); }
 .btn.ink { background: var(--blue); border-color: var(--blue); color: #fff; }
-.btn.ink:hover { background: #164a69; }
+.btn.ink:hover { background: var(--blue-d); border-color: var(--blue-d); }
 .btn.sm { min-height: 38px; padding: 0 14px; font-size: 14.5px; }
+.btn.light { background: #fff; border-color: #fff; color: #095560; } .btn.light:hover { background: #dff0f3; }
 
-.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; padding: 56px 0 40px; }
-.hero h1 { font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 18px; }
-.hero p.lead { font-size: 18px; color: var(--soft); max-width: 40ch; margin: 0 0 24px; }
+.ecg { height: 28px; background: var(--ecg) repeat-x center / auto 28px; }
+
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 64px 0 52px; }
+.hero h1 { font-weight: 700; font-size: clamp(32px, 4.8vw, 54px); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 20px; }
+.hero p.lead { font-size: 19px; color: var(--soft); max-width: 40ch; margin: 0 0 26px; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hero .note { margin-top: 14px; font-size: 14px; color: var(--soft); }
-.heroshot img, .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; aspect-ratio: 1180 / 820; background: var(--card); }
+.fig { margin: 0; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; aspect-ratio: 1180 / 820; background: var(--card); }
+.fig figcaption { margin-top: 9px; font-size: 14.5px; color: var(--soft); display: flex; gap: 10px; align-items: baseline; }
+.fig figcaption i { font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--blue); white-space: nowrap; }
+.fig figcaption b { color: var(--ink); font-weight: 600; }
 
-section { padding: 56px 0 8px; }
-h2 { font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin: 0 0 22px; }
+section { padding: 64px 0; }
+section.alt { background: var(--wash); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+h2 { font-weight: 700; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 8px; }
+.sub { color: var(--soft); margin: 0 0 30px; max-width: 62ch; }
 h3 { font-weight: 600; }
 
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-.shot { margin: 0; }
-.shot figcaption { margin-top: 10px; font-size: 15px; color: var(--soft); } .shot figcaption b { color: var(--ink); font-size: 17px; display: block; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 30px; }
 
-.all { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; }
-.all h3 { font-size: 18px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.all { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 52px; }
+.all > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.all h3 { font-size: 19px; margin: 0 0 8px; }
 .all ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 15.5px; color: var(--soft); }
 
 .demo { border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
@@ -73,7 +82,7 @@ h3 { font-weight: 600; }
 .demo .dbody { padding: 20px 18px; display: grid; gap: 10px; }
 .demo .dq { font-weight: 600; font-size: 19px; line-height: 1.35; white-space: pre-line; margin: 0 0 4px; }
 .demo .ditem { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent; padding: 11px 13px; min-height: 46px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
-.demo .ditem b { font-size: 14px; color: var(--soft); min-width: 14px; padding-top: 1px; }
+.demo .ditem b { font-family: var(--mono); font-weight: 500; font-size: 13.5px; color: var(--soft); min-width: 14px; padding-top: 2px; }
 .demo .ditem.sel { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, transparent); }
 .demo .ditem.ok { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
 .demo .ditem.ko { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
@@ -85,32 +94,27 @@ h3 { font-weight: 600; }
 .demo .dfin { padding: 26px 18px; display: grid; gap: 12px; justify-items: start; }
 .demo .dfin h3 { font-size: 22px; margin: 0; }
 
-.plans { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
-.plan { padding: 22px 18px 24px 0; display: grid; gap: 10px; align-content: start; }
-.plan + .plan { padding-left: 18px; }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
+.plan { padding: 24px 20px 26px; display: grid; gap: 10px; align-content: start; border-left: 1px solid var(--rule); }
+.plan:first-child { border-left: 0; }
+.plan.reco { background: var(--wash); box-shadow: inset 0 3px 0 var(--blue); }
 .plan h3 { font-size: 19px; margin: 0; }
-.plan .price { font-size: 32px; font-weight: 700; line-height: 1.1; }
-.plan .price small { font-size: 15px; color: var(--soft); font-weight: 400; }
+.plan .price { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.plan .price small { font-size: 14px; color: var(--soft); font-weight: 400; display: block; margin-top: 2px; }
 .plan ul { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; font-size: 15px; color: var(--soft); }
-.plan .reco { font-size: 14px; font-weight: 600; color: var(--blue); }
+.plan .rc { font-size: 14px; font-weight: 600; color: var(--blue); }
 .plans-note { margin-top: 12px; font-size: 14px; color: var(--soft); }
 
-.faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 1px solid var(--ink); }
+.faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; border-top: 2px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
 .faq summary { cursor: pointer; font-size: 18px; font-weight: 600; }
 .faq p { margin: 10px 0 0; color: var(--soft); max-width: 70ch; }
 
-.end { margin: 64px auto 0; padding: 28px 22px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-.end p { margin: 0; font-size: 19px; font-weight: 600; }
-footer { border-top: 1px solid var(--rule); padding: 22px 0 46px; font-size: 13.5px; color: var(--soft); }
+.end { background: var(--blue-d); color: #fff; padding: 46px 0; }
+.end .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.end p { margin: 0; font-size: 24px; font-weight: 600; max-width: 28ch; line-height: 1.25; }
+footer { padding: 22px 0 46px; font-size: 13.5px; color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-
-.modal { position: fixed; inset: 0; background: rgba(10,9,8,.5); display: none; place-items: center; padding: 16px; z-index: 30; }
-.modal.open { display: grid; }
-.box { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 24px; max-width: 440px; width: 100%; display: grid; gap: 12px; }
-.box h3 { font-size: 24px; margin: 0; }
-.box label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
-.box input { font: inherit; padding: 11px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .small { font-size: 14px; color: var(--soft); }
 
 /* visualiseur 3D intégré */
@@ -185,22 +189,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .tri ul { padding-left: 18px; color: var(--soft); display: grid; gap: 6px; margin: 12px 0 0; }
 @media (max-width: 920px) { .tri { grid-template-columns: 1fr; } }
 @media (max-width: 920px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 0 24px; }
-  .shots { display: grid; grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 40px 0 34px; }
+  .shots { grid-template-columns: 1fr; }
   .all { grid-template-columns: 1fr; }
-  .plans { grid-template-columns: 1fr 1fr; } .plan:nth-child(odd) { padding-left: 0; } .plan:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .plans { grid-template-columns: 1fr 1fr; } .plan:nth-child(3) { border-left: 0; } .plan:nth-child(n+3) { border-top: 1px solid var(--rule); }
   nav { display: none; }
+  section { padding: 46px 0; }
 }
-@media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan, .plan + .plan { padding-left: 0; border-top: 1px solid var(--rule); } .plan:first-child { border-top: 0; } }
+@media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan { border-left: 0; border-top: 1px solid var(--rule); } .plan:first-child { border-top: 0; } }
 @media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="proto">Prototype de démonstration : aucun paiement réel.</div>
 <header><div class="wrap">
-  <a class="logo" href="#">Réussir PASS</a>
+  <a class="logo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0b6e7a"/><path d="M6 34h14l5-10 8 22 6-26 5 14h14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Réussir PASS</a>
   <nav><a href="#appli">L’appli</a><a href="#tout">Contenu</a><a href="#essai">Essayer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a></nav>
-  <a class="login" href="../?compte=login">Se connecter</a><a class="btn sm" href="paiement.html?plan=mensuel">Essai gratuit</a>
+  <a class="login" href="../?compte=login">Se connecter</a><a class="btn ink sm" href="../?compte=signup">Essai gratuit</a>
 </div></header>
 
 <main>
@@ -208,39 +212,42 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div>
       <h1>Réviser le PASS avec les annales de Lyon-Est</h1>
       <p class="lead">Annales corrigées, sessions d’ancrage, flashcards, embryologie en 3D et histologie, dans une seule application pour les étudiants en PASS.</p>
-      <div class="cta"><button class="btn ink" data-plan="essai">Essayer 7 jours gratuitement</button><a class="btn" href="#offres">Voir les tarifs</a></div>
+      <div class="cta"><a class="btn ink" href="../?compte=signup">Essayer 7 jours gratuitement</a><a class="btn" href="#offres">Voir les tarifs</a></div>
       <div class="note">Sans carte bancaire pour l’essai. Fonctionne sur iPad, téléphone et ordinateur.</div>
     </div>
-    <div class="heroshot"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage dans l’appli" width="1180" height="820"></div>
+    <figure class="fig"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage dans l’appli" width="1180" height="820"><figcaption><i>Fig. 1</i><span><b>Session d’ancrage.</b> Une question est acquise après trois réussites.</span></figcaption></figure>
   </div>
+  <div class="ecg" aria-hidden="true"></div>
 
   <section id="appli"><div class="wrap">
-    <h2>Captures de l’application</h2>
+    <h2>L’application en images</h2>
+    <p class="sub">Chaque question reprend l’énoncé et la correction de l’annale, mot pour mot.</p>
     <div class="shots">
-      <figure class="shot"><img src="img/appli-epreuve.webp" alt="Une épreuve en cours de correction, item par item" width="1180" height="820" loading="lazy"><figcaption><b>La correction, item par item</b>Chaque proposition est corrigée avec l’explication du cours.</figcaption></figure>
-      <figure class="shot"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage" width="1180" height="820" loading="lazy"><figcaption><b>L’ancrage</b>Une question est acquise après trois réussites.</figcaption></figure>
-      <figure class="shot"><img src="img/appli-3d.webp" alt="Un modèle 3D d’embryologie" width="1180" height="820" loading="lazy"><figcaption><b>L’embryologie en 3D</b>Les premières semaines, jour par jour.</figcaption></figure>
-      <figure class="shot"><img src="img/appli-histo.webp" alt="Une coupe d’histologie à reconnaître" width="1180" height="820" loading="lazy"><figcaption><b>L’histologie</b>Reconnaître la coupe, puis comparer avec le cours.</figcaption></figure>
+      <figure class="fig"><img src="img/appli-epreuve.webp" alt="Une épreuve en cours de correction, item par item" width="1180" height="820" loading="lazy"><figcaption><i>Fig. 2</i><span><b>La correction, item par item.</b> Chaque proposition est corrigée avec l’explication du cours.</span></figcaption></figure>
+      <figure class="fig"><img src="img/appli-3d.webp" alt="Un modèle 3D d’embryologie" width="1180" height="820" loading="lazy"><figcaption><i>Fig. 3</i><span><b>L’embryologie en 3D.</b> Les premières semaines, jour par jour.</span></figcaption></figure>
+      <figure class="fig"><img src="img/appli-histo.webp" alt="Une coupe d’histologie à reconnaître" width="1180" height="820" loading="lazy"><figcaption><i>Fig. 4</i><span><b>L’histologie.</b> Reconnaître la coupe, puis comparer avec le cours.</span></figcaption></figure>
+      <figure class="fig"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage" width="1180" height="820" loading="lazy"><figcaption><i>Fig. 5</i><span><b>Les flashcards et l’ancrage.</b> Tes erreurs reviennent jusqu’à être acquises.</span></figcaption></figure>
     </div>
   </div></section>
 
-  <section id="tout"><div class="wrap">
-    <h2>Contenu de l’application</h2>
+  <section id="tout" class="alt"><div class="wrap">
+    <h2>Ce que contient l’application</h2>
+    <p class="sub">Tout est inclus dans chaque formule payante.</p>
     <div class="all">
       <div><h3>S’entraîner</h3><ul><li>Annales corrigées, mode examen chronométré ou entraînement</li><li>Correction item par item et note sur 20</li><li>Questions par matière et par chapitre</li></ul></div>
       <div><h3>Sessions sur mesure</h3><ul><li>Session flash : tu choisis chapitres et nombre de questions</li><li>Flash tutorat sur les banques</li><li>Mélange plusieurs cours en une seule session</li></ul></div>
       <div><h3>Ancrage</h3><ul><li>Questions de cours qui reviennent le plus</li><li>Chaque question à réussir 3 fois</li><li>Ancrage tutorat</li></ul></div>
-      <div><h3>Flashcards</h3><ul><li>Tes questions ratées deviennent des cartes</li><li>Répétition espacée : à revoir, difficile, moyen, facile</li><li>Crée tes propres paquets recto / verso</li></ul></div>
+      <div><h3>Flashcards et cahier d’erreurs</h3><ul><li>Tes questions ratées deviennent des cartes</li><li>Répétition espacée : à revoir, difficile, moyen, facile</li><li>Crée tes propres paquets recto / verso</li></ul></div>
       <div><h3>Embryologie 3D</h3><ul><li>4 semaines de développement, jour par jour</li><li>Appareil cardio-vasculaire en 3D</li><li>Coupes transversale et sagittale</li></ul></div>
       <div><h3>Histologie</h3><ul><li>120 coupes tirées des cours</li><li>Nom, localisation et caractéristiques</li><li>Objectifs du cours par chapitre</li></ul></div>
       <div><h3>Organisation</h3><ul><li>Calendrier de révision et séances répétées</li><li>Tableau de bord « Aujourd’hui »</li><li>Séances qui ouvrent directement la bonne rubrique</li></ul></div>
       <div><h3>Tes propres cours</h3><ul><li>Envoie un PDF : flashcards, QCM ou fiche de synthèse</li><li>Importe tes propres documents</li><li>Ajuste les énoncés et réponses à ta façon</li></ul></div>
-      <div><h3>Comptes</h3><ul><li>iPad, téléphone et ordinateur</li><li>Progression synchronisée entre tes appareils</li><li>Thème clair et sombre</li></ul></div>
     </div>
   </div></section>
 
   <section id="essai"><div class="wrap">
-    <h2>Essayer cinq questions, sans compte</h2>
+    <h2>Essaie cinq questions, sans compte</h2>
+    <p class="sub">Ce sont de vraies questions d’annales, avec leur correction d’origine.</p>
     <div class="demo" id="demo" aria-live="polite">
       <div class="dh"><span id="dn"></span><span id="dtxt"></span></div>
       <div class="dbody" id="dbody"></div>
@@ -248,73 +255,59 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </div></section>
 
-  <section id="demo3d"><div class="wrap">
-    <h2>Modèle 3D de la 3e semaine</h2>
+  <section id="demo3d" class="alt"><div class="wrap">
+    <h2>Le modèle 3D de la 3e semaine</h2>
+    <p class="sub">Le même modèle que dans l’appli : tu peux le faire tourner et changer de jour.</p>
     <div class="tri">
-      <div><p>Le même modèle que dans l’appli : tu peux le faire tourner et changer de jour.</p>
-        <p style="margin-top:16px"><a class="btn ink" href="#offres">Voir les formules avec les 5 modèles</a><br><span class="small" style="display:inline-block;margin-top:8px">Inclus dans toutes les formules payantes.</span></p></div>
+      <div><p class="small" style="margin-top:0">Les 5 modèles (4 semaines d’embryologie et l’appareil circulatoire) sont inclus dans toutes les formules payantes.</p>
+        <p><a class="btn ink" href="#offres">Voir les formules</a></p></div>
       <div id="m3dDemo"><div class="m3d-load" style="min-height:300px;display:grid;place-items:center;color:var(--soft)">Chargement du modèle 3D…</div></div>
     </div>
   </div></section>
 
   <section id="offres"><div class="wrap">
     <h2>Tarifs</h2>
+    <p class="sub">7 jours d’accès complet à la création du compte, sans carte bancaire. Ensuite, tu choisis.</p>
     <div class="plans">
       <div class="plan"><h3>Découverte</h3><div class="price">0 € <small>sans limite de durée</small></div>
-        <ul><li>1 annale par UE</li><li>Flashcards de tes erreurs</li><li>Planning</li></ul>
-        <button class="btn" data-plan="gratuit">Créer un compte</button></div>
+        <ul><li>1 annale par UE</li><li>Flashcards de tes erreurs</li><li>Cahier d’erreurs</li><li>Planning</li></ul>
+        <a class="btn" href="../?compte=signup">Créer un compte</a></div>
       <div class="plan"><h3>Mensuel</h3><div class="price">6,99 € <small>par mois</small></div>
-        <ul><li>Tout le contenu</li><li>Sessions flash et ancrage</li><li>3D et histologie</li><li>Sans engagement</li></ul>
-        <button class="btn" data-plan="mensuel">Essayer 7 jours</button></div>
-      <div class="plan"><h3>Semestre</h3><div class="price">34 € <small>par semestre</small></div>
-        <ul><li>Tout le mensuel</li><li>Jusqu’à la fin du concours</li><li>Environ 6 € par mois</li></ul>
-        <span class="reco">Formule recommandée</span>
-        <button class="btn ink" data-plan="semestre">Choisir le semestre</button></div>
-      <div class="plan"><h3>Année PASS</h3><div class="price">49 € <small>par an</small></div>
-        <ul><li>Les deux semestres</li><li>3 demandes sur mesure par mois</li><li>Environ 4 € par mois</li></ul>
-        <button class="btn" data-plan="annuel">Choisir l’année</button></div>
+        <ul><li>Tout le contenu</li><li>Sessions flash et ancrage</li><li>3D et histologie</li><li>Résiliable en un clic</li></ul>
+        <a class="btn" href="../?plan=mensuel">Choisir le mensuel</a></div>
+      <div class="plan reco"><h3>Semestre</h3><div class="price">34 € <small>une seule fois</small></div>
+        <ul><li>Tout le mensuel</li><li>Accès pendant 6 mois</li><li>Environ 6 € par mois</li></ul>
+        <span class="rc">Formule recommandée</span>
+        <a class="btn ink" href="../?plan=semestre">Choisir le semestre</a></div>
+      <div class="plan"><h3>Année PASS</h3><div class="price">49 € <small>une seule fois</small></div>
+        <ul><li>Accès pendant 12 mois</li><li>3 demandes sur mesure par mois</li><li>Environ 4 € par mois</li></ul>
+        <a class="btn" href="../?plan=annuel">Choisir l’année</a></div>
     </div>
-    <p class="plans-note">Prix de démonstration. Résiliable à tout moment depuis ton compte.</p>
+    <p class="plans-note">Prix TTC. Paiement par carte bancaire, sécurisé par Stripe. Le semestre et l’année ne se renouvellent pas d’eux-mêmes.</p>
   </div></section>
 
-  <section id="faq"><div class="wrap">
+  <section id="faq" class="alt"><div class="wrap">
     <h2>Questions fréquentes</h2>
     <div class="faq">
       <details><summary>C’est pour quelle fac ?</summary><p>Le contenu suit le programme du PASS de Lyon-Est : les annales et les banques de QCM viennent de cette faculté. Les outils (ancrage, flashcards, 3D, planning) servent à tout étudiant en PASS ou en LAS.</p></details>
-      <details><summary>L’essai gratuit, comment ça marche ?</summary><p>7 jours avec tout le contenu, sans carte bancaire. À la fin, tu choisis une formule ou tu restes en Découverte, gratuite.</p></details>
+      <details><summary>L’essai gratuit, comment ça marche ?</summary><p>Dès la création de ton compte, tu as 7 jours avec tout le contenu, sans carte bancaire. À la fin, tu choisis une formule ou tu restes en Découverte, gratuite.</p></details>
       <details><summary>Ça remplace une prépa ?</summary><p>C’est un outil d’entraînement, pas des cours. Il te fait travailler les annales et retenir le cours, à ton rythme, pour bien moins cher qu’une prépa.</p></details>
       <details><summary>Combien de temps par jour ?</summary><p>20 à 30 minutes suffisent : les flashcards et l’ancrage te font revoir uniquement ce qui n’est pas encore acquis.</p></details>
       <details><summary>Sur quels appareils ?</summary><p>iPad, téléphone et ordinateur, dans le navigateur. Tu peux l’ajouter à ton écran d’accueil comme une application.</p></details>
       <details><summary>Ma progression est-elle gardée ?</summary><p>Oui : elle est enregistrée dans ton compte et te suit d’un appareil à l’autre.</p></details>
-      <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. Le mensuel se résilie en un clic depuis ton compte. Le semestre et l’année se paient une fois et ne se renouvellent pas d’eux-mêmes.</p></details>
-      <details><summary>Je peux inviter un ami ?</summary><p>Oui : invite un ami, il a 7 jours offerts, toi aussi. Ton lien de parrainage est dans ton espace après l’inscription.</p></details>
+      <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. Le mensuel se résilie en un clic depuis « Mon compte ». Le semestre et l’année se paient une fois et ne se renouvellent pas d’eux-mêmes.</p></details>
+      <details><summary>Comment je paie ?</summary><p>Par carte bancaire, sur la page de paiement sécurisée de Stripe. Tu reçois ton reçu par e-mail.</p></details>
       <details><summary>D’où viennent les questions ?</summary><p>Des annales et des banques de QCM, reprises mot pour mot avec leur correction et leur source.</p></details>
     </div>
   </div></section>
 
-  <div class="wrap end">
-    <p>Tu peux commencer par l’essai de 7 jours.</p>
-    <button class="btn ink" data-plan="essai">Commencer l’essai gratuit</button>
-  </div>
+  <div class="end"><div class="wrap">
+    <p>Commence par l’essai de 7 jours, sans carte bancaire.</p>
+    <a class="btn light" href="../?compte=signup">Créer mon compte</a>
+  </div></div>
 </main>
-<footer><div class="wrap"><span>Réussir PASS · prototype</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span></div></footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
-  <span class="small" id="mp"></span>
-  <h3 id="mt">Créer ton compte</h3>
-  <label>Prénom<input autocomplete="given-name"></label>
-  <label>E-mail<input type="email" autocomplete="email"></label>
-  <button class="btn ink" id="mgo">Continuer</button><button class="btn" id="mx">Fermer</button>
-  <span class="small">Démonstration : rien n’est envoyé, aucun paiement n’est demandé.</span>
-</div></div>
+<footer><div class="wrap"><span>Réussir PASS</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span></div></footer>
 <script>
-const P = { essai: 'Essai gratuit · 7 jours', gratuit: 'Découverte · 0 €', mensuel: 'Mensuel · 6,99 €/mois · 7 jours offerts', semestre: 'Semestre · 34 €', annuel: 'Année PASS · 49 €' };
-const m = document.getElementById('modal');
-document.querySelectorAll('[data-plan]').forEach(b => b.onclick = () => { if (b.dataset.plan === 'gratuit') { location.href = 'paiement.html?plan=decouverte'; return; } if (['mensuel','semestre','annuel','essai'].includes(b.dataset.plan)) { location.href = 'paiement.html?plan=' + (b.dataset.plan === 'essai' ? 'mensuel' : b.dataset.plan); return; } document.getElementById('mp').textContent = P[b.dataset.plan]; document.getElementById('mt').textContent = 'Créer ton compte'; m.classList.add('open'); });
-document.getElementById('mx').onclick = () => m.classList.remove('open');
-m.onclick = e => { if (e.target === m) m.classList.remove('open'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('open'); });
-document.getElementById('mgo').onclick = () => { document.getElementById('mt').textContent = 'Merci !'; document.getElementById('mp').textContent = 'Ici s’ouvrirait le paiement sécurisé'; };
 let m3dLoaded = false;
 const loadM3D = () => { if (m3dLoaded) return; m3dLoaded = true; const sc = document.createElement('script'); sc.src = '../model3d.js'; sc.onload = () => { const host = document.getElementById('m3dDemo'); host.innerHTML = ''; if (window.Model3D) window.Model3D.open(host, 2, { esc: t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), stage: 3 }); }; sc.onerror = () => { document.getElementById('m3dDemo').textContent = 'Le modèle 3D est disponible dans l’appli.'; }; document.body.appendChild(sc); };
 const dio = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadM3D(); dio.disconnect(); } }, { rootMargin: '300px' }) : null; if (dio) dio.observe(document.getElementById('demo3d')); else loadM3D(); window.addEventListener('load', () => setTimeout(loadM3D, 3500));
@@ -345,7 +338,7 @@ function correct() {
 }
 function fin() {
   $('dn').textContent = 'Terminé'; $('dsrc').textContent = '';
-  $('dbody').innerHTML = '<div class="dfin"><h3>' + 'Les cinq questions sont terminées.' + '</h3><p style="margin:0;color:var(--soft);max-width:52ch">Dans l’appli, une question revient jusqu’à ce que tu la réussisses trois fois. Essaie avec tout le contenu.</p><a class="btn ink" href="paiement.html?plan=mensuel">Essayer 7 jours gratuitement</a></div>';
+  $('dbody').innerHTML = '<div class="dfin"><h3>' + 'Les cinq questions sont terminées.' + '</h3><p style="margin:0;color:var(--soft);max-width:52ch">Dans l’appli, une question revient jusqu’à ce que tu la réussisses trois fois. Essaie avec tout le contenu.</p><a class="btn ink" href="../?compte=signup">Créer mon compte, 7 jours gratuits</a></div>';
   $('dgo').style.display = 'none';
 }
 $('dgo').onclick = () => { if (!done) { correct(); } else if (i < Q.length - 1) { i++; render(); } else fin(); };

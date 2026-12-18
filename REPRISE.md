@@ -67,3 +67,10 @@ L'ancien formulaire Netlify « demande » n'est plus utilisé (Netlify : crédit
 - Tester en 820×1180 (format iPad).
 - Simon veut des messages courts, sans commentaire sur chaque étape.
 - Ne jamais envoyer de mail ou de ticket sans l'accord explicite de Simon sur le texte.
+
+## Accès payant et nouveau visuel (18/12/2026, branche feature/paiement-et-theme, issue #71)
+- Page de présentation déplacée : `site/decouvrir/` (ex `prototype/`), thème médecine (bleu-vert, tracé d’ECG, légendes « Fig. »), vrais liens vers l’inscription et le paiement. Pages de paiement et d’abonnement simulées supprimées.
+- Accès payant : `site/acces.js` (blocage), `site/compte.js` (abonnement, Mon compte), `supabase/abonnements.sql`, fonctions Stripe dans `supabase/functions/`, guide `supabase/PAIEMENT.md`. Interrupteur `paywall` dans `site/config.js` (false tant que Stripe n’est pas branché).
+- Modèle : essai de 7 jours à la création du compte (sans carte) ; Mensuel 6,99 € (abonnement) ; Semestre 34 € et Année PASS 49 € (paiements uniques, 183 et 365 jours) ; Découverte gratuite = 1 annale par UE (la première de chaque UE dans data.js), flashcards, cahier d’erreurs, planning.
+- Limite connue : les questions restent dans des fichiers JS publics (data.js, bank.js) ; le blocage est dans l’appli. Pour une vraie protection, servir ces fichiers depuis un stockage privé Supabase après vérification de l’abonnement.
+- À faire par Simon : voir `supabase/PAIEMENT.md` ; compléter adresse, SIRET et référence de l’autorisation du tutorat dans les pages légales (`[À compléter]`).

@@ -1,4 +1,4 @@
-:root { --paper: #ffffff; --card: #ffffff; --ink: #1c2329; --soft: #55636e; --rule: #d7dee4; --blue: #1d5d82; --red: #b3362f; --green: #2f7d4f; --hl: #fff3c4; --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Sans", system-ui, sans-serif; }
+:root { --paper: #ffffff; --card: #ffffff; --ink: #1c2329; --soft: #55636e; --rule: #d7dee4; --blue: #0b6e7a; --red: #b3362f; --green: #2f7d4f; --hl: #fff3c4; --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Sans", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.6; }

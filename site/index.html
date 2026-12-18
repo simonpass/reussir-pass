@@ -11,7 +11,7 @@
   var q = location.search;
   if (/[?&](compte|app)=/.test(q) || location.hash.indexOf("#transfert=") === 0) { localStorage.setItem("ue4:visite", "1"); return; }
   for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (k.indexOf("ue4:") === 0 || k === "pass-compte" || k.indexOf("sb-") === 0)) return; }
-  location.replace("prototype/");
+  location.replace("decouvrir/");
 } catch (e) {} })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,9 +26,9 @@
   --fg: #23323d;
   --muted: #637784;
   --line: #d7e0e6;
-  --brand: #1d5d82;
+  --brand: #0b6e7a;
   --brand-ink: #ffffff;
-  --brand-2: #164a69;
+  --brand-2: #095560;
   --action: #f0861e;
   --action-ink: #ffffff;
   --ok: #2f9e5b;
@@ -37,21 +37,21 @@
   --bad-soft: #fbe6e6;
   --mid: #e8962a;
   --mid-soft: #fdf1df;
-  --sel: #e5f0f7;
+  --sel: #e1f1f3;
   --font: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
   --shadow: 0 1px 2px rgba(20, 50, 70, .08), 0 2px 8px rgba(20, 50, 70, .06);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #11181d; --surface: #1a242b; --surface-2: #1f2b33; --fg: #e3eaef; --muted: #93a6b2; --line: #2e3d47;
-    --brand: #2a6f98; --brand-2: #1d5577; --action: #e98b2c; --ok: #4cbf7a; --ok-soft: #173326; --bad: #ef6b6b;
-    --bad-soft: #3a1f22; --mid: #f0a54a; --mid-soft: #382b17; --sel: #213645; color-scheme: dark;
+    --brand: #2c8f9c; --brand-2: #1f6f7a; --action: #e98b2c; --ok: #4cbf7a; --ok-soft: #173326; --bad: #ef6b6b;
+    --bad-soft: #3a1f22; --mid: #f0a54a; --mid-soft: #382b17; --sel: #17363c; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #11181d; --surface: #1a242b; --surface-2: #1f2b33; --fg: #e3eaef; --muted: #93a6b2; --line: #2e3d47;
-  --brand: #2a6f98; --brand-2: #1d5577; --action: #e98b2c; --ok: #4cbf7a; --ok-soft: #173326; --bad: #ef6b6b;
-  --bad-soft: #3a1f22; --mid: #f0a54a; --mid-soft: #382b17; --sel: #213645; color-scheme: dark;
+  --brand: #2c8f9c; --brand-2: #1f6f7a; --action: #e98b2c; --ok: #4cbf7a; --ok-soft: #173326; --bad: #ef6b6b;
+  --bad-soft: #3a1f22; --mid: #f0a54a; --mid-soft: #382b17; --sel: #17363c; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -406,7 +406,8 @@ body::before { background: var(--brand-2); }
 .viewtabs { border-radius: 99px; padding: 5px; }
 .viewtabs button { border-radius: 99px; padding: 10px 20px; }
 .viewtabs button.on { box-shadow: none; }
-.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 26px; gap: 8px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 26px 38px; gap: 8px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 24px; opacity: .4; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='28' viewBox='0 0 180 28'%3E%3Cpath d='M0 14H34q5-7 10 0H58L62 16 68 2 74 25 78 14H100q7-9 14 0H180' fill='none' stroke='%23888' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / auto 24px; }
 .hero h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; line-height: 1.1; }
 .hero h2 em { font-style: normal; color: var(--brand); }
 .seg { border-radius: 99px; padding: 4px; box-shadow: var(--shadow); }
@@ -631,6 +632,15 @@ kbd { font: inherit; font-size: 11px; font-weight: 700; border: 1px solid curren
 .drawer nav button svg { width: 22px; height: 22px; flex: none; color: var(--brand); }
 .drawer nav button span { flex: 1; } .drawer nav button small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .drawer nav button .badge { flex: none; font-style: normal; min-width: 22px; padding: 0 7px; border-radius: 99px; background: var(--action); color: #fff; font-size: 12.5px; line-height: 22px; text-align: center; }
+/* ---------- Formules (accès payant) ---------- */
+.plans-acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.plan-acc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.plan-acc.reco { border-color: var(--brand); }
+.plan-acc h4 { margin: 0; font-size: 18px; }
+.plan-acc .pr { font-size: 26px; font-weight: 700; } .plan-acc .pr small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.plan-acc ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; font-size: 14.5px; }
+.plan-acc .rc { font-size: 13px; font-weight: 600; color: var(--brand); }
+
 /* ---------- Planning (calendrier de révision) ---------- */
 .cal { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
 .cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -936,6 +946,7 @@ window.__ld = (n, t) => { const f = document.getElementById('splashFill'), s = d
 <script src="import.js"></script>
 <script src="config.js"></script>
 <script src="compte.js"></script>
+<script src="acces.js"></script>
 <script>__ld(100, 'Presque prêt…')</script>
 <script>
 (() => {
@@ -1017,6 +1028,7 @@ const CAT_ORDER = ['Contrôle continu', 'Contrôle terminal', 'Épreuve terminal
 function home() {
   stopTimer(); applyFixes();
   S = null; FC = null;
+  if (window.Gate && Gate.bloque(view)) return Gate.wall(view);
   if (view === 'today') return todayHome();
   if (view === 'fc') return fcHome();
   if (view === 'm3d') return m3dHome();
@@ -1822,7 +1834,7 @@ function navOpen() {
     <nav>${NAV.map(([k, t, s, ic]) => `<button data-nav="${k}" class="${k === view ? 'on' : ''}" aria-current="${k === view ? 'page' : 'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${esc(t)}<small>${esc(s)}</small></span>${k === 'fc' && due ? `<i class="badge">${due}</i>` : ''}</button>`).join('')}</nav>
     ${window.TK_ADMIN && window.Compte && window.Compte.user ? `<button class="drawer-acc" data-nav="tickets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M10 7v12" stroke-dasharray="2 2"/></svg><span>Tickets de correction<small>Valider les réponses corrigées par plusieurs élèves</small></span></button>` : ''}
     ${window.Compte && window.Compte.on ? `<button class="drawer-acc" data-nav="compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>${esc(window.Compte.label())}<small>${window.Compte.user ? 'Progression synchronisée' : 'Créer un compte ou se connecter'}</small></span></button>` : ''}
-    <div class="drawer-foot"><a href="prototype/" style="color:inherit">Découvrir les offres</a> · reussir-pass.fr</div></div>`;
+    <div class="drawer-foot">${window.Gate ? Gate.pied() : ''}</div></div>`;
   drawer.querySelector('.drawer-scrim').onclick = navClose;
   drawer.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { const v = b.dataset.nav; navClose(); if (v === 'compte') { if (window.Compte) window.Compte.open(); return; } if (v === 'tickets') { ticketsOpen(); return; } if (v !== view) { view = v; store.set('view', view); } home(); });
   drawer.removeAttribute('aria-hidden'); $('#navBtn').setAttribute('aria-expanded', 'true');
@@ -2542,18 +2554,20 @@ function searchQuestions(term) {
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startExam(id) {
+  if (window.Gate && !Gate.examOk(id)) return Gate.wall('exam');
   const e = byId[id];
   S = newSession(id, e.title, e.questions.map((q, k) => [id, k]), e.intro);
   persist(); renderExam();
 }
 function startMix(n) {
+  if (window.Gate && !Gate.full()) return Gate.wall('mix');
   const list = [];
   pool().forEach(e => e.questions.forEach((q, k) => { if (scorable(q)) list.push([e.id, k]); }));
   shuffle(list);
   S = newSession('mix', `Série aléatoire ${ue} (${Math.min(n, list.length)} questions)`, list.slice(0, n));
   persist(); renderExam();
 }
-function startList(title, list) { S = newSession('mix', title, list); persist(); renderExam(); }
+function startList(title, list) { if (window.Gate && !Gate.listeOk(list)) return Gate.wall('liste'); S = newSession('mix', title, list); persist(); renderExam(); }
 function persist() { if (!S) return; S.elapsed = Date.now() - S.t0; store.set('current', S); }
 
 /* ---------- exam ---------- */
@@ -2958,6 +2972,7 @@ window.UE4 = {
   currentUe() { return ue; }, ues() { return UES.slice(); },
   bdqMatieres(u) { const B = (window.BDQ || {})[u]; return B ? B.matieres : []; },
   suggestBdq,
+  setView(v) { view = v; store.set('view', v); },
   setTitle(t) { $('#barTitle').textContent = t; $('#homeBtn').hidden = false; $('#menuBtn').hidden = true; S = null; stopTimer(); }
 };
 home();
@@ -2975,7 +2990,7 @@ home();
     m.querySelector('[data-ok]').onclick = close; m.onclick = e => { if (e.target === m) close(); };
   }, 900);
 })();
-if (window.UE4Import) Promise.resolve(window.UE4Import.init()).then(receiveTransfer).then(() => window.Compte && window.Compte.init()).then(() => { try { const q = new URLSearchParams(location.search); const m = q.get('compte'); if ((m === 'signup' || m === 'login') && window.Compte && window.Compte.on) { history.replaceState(null, '', location.pathname); if (!window.Compte.user) window.Compte[m](); } } catch (e) {} });
+if (window.UE4Import) Promise.resolve(window.UE4Import.init()).then(receiveTransfer).then(() => window.Compte && window.Compte.init()).then(() => { if (window.Compte && window.Compte.pay) { window.Compte.retourPaiement(); window.Compte.planEnAttente(); } try { const q = new URLSearchParams(location.search); const pl = q.get('plan'); if (['mensuel', 'semestre', 'annuel'].includes(pl) && window.Compte && window.Compte.on) { history.replaceState(null, '', location.pathname); try { sessionStorage.setItem('pass-plan', pl); } catch (e) {} if (!window.Compte.user) window.Compte.signup(); else window.Compte.planEnAttente(); } const m = q.get('compte'); if ((m === 'signup' || m === 'login') && window.Compte && window.Compte.on) { history.replaceState(null, '', location.pathname); if (!window.Compte.user) window.Compte[m](); } } catch (e) {} });
 })();
 </script>
 
