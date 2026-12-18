@@ -29,7 +29,7 @@
   async function setUser(u, announce = true) {
     user = u; profile = null; abo = null; admin = null;
     if (u) {
-      const { data } = await sb.from('profiles').select('prenom, nom, email, essai_fin').eq('id', u.id).maybeSingle();
+      const { data } = await sb.from('profiles').select(PAY ? 'prenom, nom, email, essai_fin' : 'prenom, nom, email').eq('id', u.id).maybeSingle();
       profile = data || { prenom: (u.user_metadata || {}).prenom || '', nom: (u.user_metadata || {}).nom || '', email: u.email };
       await loadAbo();
       await pull();
