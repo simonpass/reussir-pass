@@ -1,6 +1,10 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-18', date: '18 décembre', points: [
+    'Apparence plus sobre : fonds unis, plus de dégradés ni de halos, titres sans mot en italique, plus d’animations d’apparition quand tu ouvres une page.',
+    'Aucun changement dans les questions, les corrections ni ta progression.'
+  ] },
   { id: '2026-12-14', date: '14 décembre', points: [
     'UE4 : nouvelle annale, l’épreuve terminale 2025-2026 (30 questions corrigées, rangées par chapitre).'
   ] },
