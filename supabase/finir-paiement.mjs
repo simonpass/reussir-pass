@@ -24,7 +24,7 @@ function secret(q) {
 }
 
 const sk = await secret('Cle secrete Stripe (sk_test_...) :');
-if (!/^sk_(test|live)_/.test(sk)) throw new Error("Ce n'est pas une cle secrete Stripe.");
+if (!/^(sk|rk)_(test|live)_/.test(sk)) throw new Error("Ce n'est pas une cle secrete Stripe.");
 const tok = await secret('Jeton Supabase (sbp_...) :');
 if (!/^sbp_/.test(tok)) throw new Error("Ce n'est pas un jeton d'acces Supabase (il commence par sbp_).");
 

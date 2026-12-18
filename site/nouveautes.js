@@ -1,6 +1,10 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-18b', date: '18 décembre', points: [
+    'Nouvelle rubrique Abonnement dans Mon compte : tu y vois ta formule et tu peux la gérer.',
+    'Ta progression, tes flashcards et ton cahier d’erreurs ne changent pas.'
+  ] },
   { id: '2026-12-18', date: '18 décembre', points: [
     'Apparence plus sobre : fonds unis, plus de dégradés ni de halos, titres sans mot en italique, plus d’animations d’apparition quand tu ouvres une page.',
     'Aucun changement dans les questions, les corrections ni ta progression.'
