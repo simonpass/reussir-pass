@@ -24,7 +24,7 @@ function secret(q) {
 }
 
 const sk = await secret('Cle secrete Stripe (sk_test_...) :');
-if (!/^sk_(test|live)_/.test(sk)) throw new Error("Ce n'est pas une cle secrete Stripe.");
+if (!/^(sk|rk)_(test|live)_/.test(sk)) throw new Error("Ce n'est pas une cle secrete Stripe.");
 const tok = await secret('Jeton Supabase (sbp_...) :');
 if (!/^sbp_/.test(tok)) throw new Error("Ce n'est pas un jeton d'acces Supabase (il commence par sbp_).");
 
@@ -43,13 +43,25 @@ async function supa(method, path, body, raw) {
   const t = await r.text(); if (!r.ok) throw new Error('Supabase ' + r.status + ' : ' + t.slice(0, 300)); return t;
 }
 
-console.log('1/4 Recherche des 3 prix deja crees...');
+console.log('1/4 Prix et portail client (crees s\'ils manquent)...');
 const prices = (await stripe('GET', '/prices?active=true&limit=100&expand[]=data.product')).data;
-const prix = nom => {
+async function prix(nom, montant, mensuel) {
   const p = prices.filter(x => x.product && x.product.name === 'Reussir PASS - ' + nom).sort((a, b) => a.created - b.created)[0];
-  if (!p) throw new Error('Prix introuvable : ' + nom); return p.id;
-};
-const ids = { mensuel: prix('Mensuel'), semestre: prix('Semestre'), annuel: prix('Annee PASS') };
+  if (p) return p.id;
+  const q = { currency: 'eur', unit_amount: String(montant), 'product_data[name]': 'Reussir PASS - ' + nom };
+  if (mensuel) q['recurring[interval]'] = 'month';
+  console.log('   creation du prix ' + nom);
+  return (await stripe('POST', '/prices', q)).id;
+}
+const ids = { mensuel: await prix('Mensuel', 699, true), semestre: await prix('Semestre', 3400), annuel: await prix('Annee PASS', 4900) };
+if (!(await stripe('GET', '/billing_portal/configurations?limit=1')).data.length) {
+  console.log('   creation du portail client');
+  await stripe('POST', '/billing_portal/configurations', {
+    'business_profile[headline]': 'Reussir PASS - gerer mon abonnement',
+    'features[subscription_cancel][enabled]': 'true', 'features[subscription_cancel][mode]': 'at_period_end',
+    'features[payment_method_update][enabled]': 'true', 'features[invoice_history][enabled]': 'true',
+  });
+}
 
 console.log('2/4 Remplacement du webhook...');
 for (const w of (await stripe('GET', '/webhook_endpoints?limit=100')).data) if (w.url === HOOK_URL) await stripe('DELETE', '/webhook_endpoints/' + w.id);
