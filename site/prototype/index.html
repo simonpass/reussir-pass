@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Réussir PASS — réviser le PASS, autrement</title>
+<title>Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS</title>
 <meta name="description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d1b18%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-family=%27Georgia,serif%27 font-size=%2742%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23fbf9f4%27%3ER%3C/text%3E%3C/svg%3E">
@@ -11,184 +11,108 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Réussir PASS">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Réussir PASS — réviser le PASS, autrement">
+<meta property="og:title" content="Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS">
 <meta property="og:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
 <meta property="og:url" content="https://reussir-pass.fr/prototype/">
 <meta property="og:image" content="https://reussir-pass.fr/prototype/img/appli-ancrage.webp">
 <meta property="og:image:alt" content="Une session d’ancrage dans l’appli Réussir PASS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Réussir PASS — réviser le PASS, autrement">
+<meta name="twitter:title" content="Réussir PASS : annales, ancrage, flashcards et 3D pour le PASS">
 <meta name="twitter:description" content="Annales en QCM interactifs, sessions d'ancrage, flashcards, embryologie en 3D et coupes d'histologie pour le PASS.">
 <meta name="twitter:image" content="https://reussir-pass.fr/prototype/img/appli-ancrage.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --paper: #fbf9f4; --card: #ffffff; --ink: #1d1b18; --soft: #6b665d; --rule: #e6dfd2; --rule-2: #f0ebe1;
-  --blue: #1f4f7a; --red: #b8452a; --green: #2f6e4a; --hl: #f4d77a;
-  --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --paper: #ffffff; --card: #ffffff; --ink: #1c2329; --soft: #55636e; --rule: #d7dee4; --rule-2: #eef2f5;
+  --blue: #1d5d82; --red: #b3362f; --green: #2f7d4f;
+  --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Sans", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #171614; --card: #201e1b; --ink: #efe9dd; --soft: #a59e90; --rule: #34302a; --rule-2: #2a2723; --blue: #8db6dc; --red: #e2805f; --green: #7cc59a; --hl: #6b5a1e; } }
-:root[data-theme="dark"] { --paper: #171614; --card: #201e1b; --ink: #efe9dd; --soft: #a59e90; --rule: #34302a; --rule-2: #2a2723; --blue: #8db6dc; --red: #e2805f; --green: #7cc59a; --hl: #6b5a1e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #12171b; --card: #1a2126; --ink: #e6ecf0; --soft: #9aabb6; --rule: #2e3a43; --rule-2: #222c33; --blue: #7fb3d6; --red: #ef7b73; --green: #7cc59a; } }
+:root[data-theme="dark"] { --paper: #12171b; --card: #1a2126; --ink: #e6ecf0; --soft: #9aabb6; --rule: #2e3a43; --rule-2: #222c33; --blue: #7fb3d6; --red: #ef7b73; --green: #7cc59a; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
-body { margin: 0; background-color: var(--paper); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
-.hl { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 .08em; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
 
-/* bandeau + en-tête */
-.proto { border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11.5px; text-align: center; padding: 7px 12px; color: var(--soft); letter-spacing: .04em; }
-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
-header .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
-.logo { font-family: var(--serif); font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.02em; margin-right: auto; display: flex; align-items: baseline; gap: 6px; }
-.login { font-size: 15px; font-weight: 600; text-decoration: none; margin-right: -4px; } .login:hover { text-decoration: underline; }
-.logo i { font-weight: 400; color: var(--red); }
+.proto { border-bottom: 1px solid var(--rule); font-size: 13px; text-align: center; padding: 7px 12px; color: var(--soft); }
+header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.logo { font-weight: 700; font-size: 20px; text-decoration: none; margin-right: auto; }
+.login { font-size: 15px; font-weight: 600; text-decoration: none; } .login:hover { text-decoration: underline; }
 nav a { text-decoration: none; font-size: 15px; color: var(--soft); margin-left: 18px; }
-nav a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, color .15s; }
-.btn:hover { transform: translateY(-1px); }
-.btn.ink { background: var(--ink); color: var(--paper); }
-.btn.sm { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--rule-2); }
+.btn.ink { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.ink:hover { background: #164a69; }
+.btn.sm { min-height: 38px; padding: 0 14px; font-size: 14.5px; }
 
-/* hero */
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 70px 0 60px; }
-.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6.4vw, 80px); line-height: .98; letter-spacing: -.035em; margin: 14px 0 22px; }
-.hero h1 em { font-weight: 400; color: var(--blue); position: relative; white-space: nowrap; }
-.hero h1 em::after { content: ''; position: absolute; left: 2%; right: 4%; bottom: -.08em; height: .14em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 50 2, 120 12, 198 4' fill='none' stroke='%23b8452a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
-.hero p.lead { font-size: 20px; color: var(--soft); max-width: 34ch; margin: 0 0 28px; }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; padding: 56px 0 40px; }
+.hero h1 { font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 18px; }
+.hero p.lead { font-size: 18px; color: var(--soft); max-width: 40ch; margin: 0 0 24px; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.hero .note { margin-top: 16px; font-size: 14px; color: var(--soft); }
+.hero .note { margin-top: 14px; font-size: 14px; color: var(--soft); }
+.heroshot img, .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; aspect-ratio: 1180 / 820; background: var(--card); }
 
-/* maquette tablette */
-.tab { position: relative; background: var(--ink); border-radius: 28px; padding: 14px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.45); transform: rotate(1.6deg); }
-.tab .scr { background: var(--card); border-radius: 16px; overflow: hidden; color: var(--ink); }
-.tab .sb { display: flex; justify-content: space-between; padding: 6px 16px 0; font-family: var(--mono); font-size: 10px; color: var(--soft); }
-.tab .bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-weight: 600; font-size: 15px; }
-.tab .bar span { font-family: var(--mono); font-size: 11px; color: var(--soft); font-weight: 400; }
-.tab .body { padding: 16px; display: grid; gap: 10px; }
-.q-h { font-family: var(--mono); font-size: 11px; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
-.q-s { font-weight: 600; font-size: 15px; line-height: 1.35; }
-.it { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; }
-.it b { font-family: var(--mono); font-size: 12px; color: var(--soft); }
-.it.ok { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
-.it.ok b { color: var(--green); }
-.it.ko { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
-.anc { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 13px; color: var(--soft); }
-.dots { letter-spacing: 3px; color: var(--green); font-size: 15px; }
-.fcard { position: absolute; right: -26px; top: -34px; width: 230px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; transform: rotate(6deg); box-shadow: 0 18px 30px -20px rgba(0,0,0,.45); }
-.fcard b { font-family: var(--serif); font-size: 17px; line-height: 1.2; } .fcard i { font-family: var(--serif); color: var(--blue); font-size: 14.5px; }
-.tab { z-index: 1; }
-.sticky { position: absolute; left: -38px; bottom: 34px; background: var(--hl); color: #2b2410; padding: 12px 14px; width: 170px; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.3; transform: rotate(-5deg); box-shadow: 0 10px 18px -10px rgba(0,0,0,.4); }
+section { padding: 56px 0 8px; }
+h2 { font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin: 0 0 22px; }
+h3 { font-weight: 600; }
 
-/* bandeau chiffres */
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-.facts div { padding: 22px 18px; border-left: 1px solid var(--rule); }
-.facts div:first-child { border-left: 0; }
-.facts b { display: block; font-family: var(--serif); font-size: 38px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
-.facts span { font-size: 14px; color: var(--soft); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.shot { margin: 0; }
+.shot figcaption { margin-top: 10px; font-size: 15px; color: var(--soft); } .shot figcaption b { color: var(--ink); font-size: 17px; display: block; }
 
-/* sections */
-section { padding: 90px 0 20px; }
-.sec-h { display: grid; grid-template-columns: 220px 1fr; gap: 30px; margin-bottom: 34px; align-items: end; }
-.sec-h h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -.03em; margin: 0; }
-.sec-h h2 em { font-weight: 400; color: var(--red); }
-.sec-h .mono { display: grid; gap: 4px; }
-.sec-h .mono::before { content: attr(data-n); font-family: var(--serif); font-size: 84px; line-height: .9; font-weight: 800; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px var(--ink); text-transform: none; }
+.all { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; }
+.all h3 { font-size: 18px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.all ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 15.5px; color: var(--soft); }
 
-/* index des fonctions */
-.index { border-top: 1px solid var(--ink); }
-.row { display: grid; grid-template-columns: 220px 1fr 1.1fr; gap: 30px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.row .n { font-family: var(--mono); color: var(--soft); font-size: 13px; }
-.row h3 { font-family: var(--serif); font-weight: 600; font-size: 27px; margin: 0; letter-spacing: -.02em; }
-.row p { margin: 0; color: var(--soft); }
-.row { position: relative; transition: background .2s, padding .2s; }
-.row:hover { background: var(--card); padding-left: 14px; padding-right: 14px; }
-.row:hover h3 { color: var(--blue); }
-.row .n::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; background: var(--c, var(--blue)); vertical-align: middle; }
-.row:nth-child(3n+2) { --c: var(--red); } .row:nth-child(3n) { --c: var(--green); }
+.demo { border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
+.demo .dh { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--soft); }
+.demo .dbody { padding: 20px 18px; display: grid; gap: 10px; }
+.demo .dq { font-weight: 600; font-size: 19px; line-height: 1.35; white-space: pre-line; margin: 0 0 4px; }
+.demo .ditem { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent; padding: 11px 13px; min-height: 46px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+.demo .ditem b { font-size: 14px; color: var(--soft); min-width: 14px; padding-top: 1px; }
+.demo .ditem.sel { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, transparent); }
+.demo .ditem.ok { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
+.demo .ditem.ko { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.demo .ditem span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .demo .ditem em { display: block; margin-top: 6px; font-size: 14px; color: var(--soft); font-style: normal; }
+.demo .ditem .v { font-size: 13px; font-weight: 600; flex: 0 0 auto; }
+.demo .ditem.ok .v { color: var(--green); } .demo .ditem.ko .v { color: var(--red); }
+.demo .dsrc { font-size: 13px; color: var(--soft); }
+.demo .dfoot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 18px; border-top: 1px solid var(--rule); }
+.demo .dfin { padding: 26px 18px; display: grid; gap: 12px; justify-items: start; }
+.demo .dfin h3 { font-size: 22px; margin: 0; }
 
-/* méthode */
-.method { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
-.method div { padding: 28px 26px 30px 0; }
-.method div + div { padding-left: 26px; border-left: 1px solid var(--rule); }
-.method div { transition: transform .2s; } .method div:hover { transform: translateY(-3px); }
-.method .big { font-family: var(--serif); font-size: 64px; font-weight: 400; font-style: italic; color: var(--blue); line-height: 1; }
-.method h3 { font-family: var(--serif); font-size: 22px; margin: 12px 0 6px; }
-.method p { margin: 0; color: var(--soft); }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.plan { padding: 22px 18px 24px 0; display: grid; gap: 10px; align-content: start; }
+.plan + .plan { padding-left: 18px; }
+.plan h3 { font-size: 19px; margin: 0; }
+.plan .price { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.plan .price small { font-size: 15px; color: var(--soft); font-weight: 400; }
+.plan ul { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; font-size: 15px; color: var(--soft); }
+.plan .reco { font-size: 14px; font-weight: 600; color: var(--blue); }
+.plans-note { margin-top: 12px; font-size: 14px; color: var(--soft); }
 
-/* offres */
-.plans { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--card); }
-.plan { padding: 26px 22px; display: grid; gap: 12px; align-content: start; border-left: 1px solid var(--rule); position: relative; }
-.plan:first-child { border-left: 0; }
-.plan { transition: background .2s; } .plan:not(.star):hover { background: var(--paper); }
-.plans { box-shadow: 0 24px 50px -36px rgba(0,0,0,.5); }
-.plan h3 { font-family: var(--serif); font-size: 24px; margin: 0; }
-.plan .price { font-family: var(--serif); font-size: 46px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-.plan .price small { font-family: var(--sans); font-size: 15px; color: var(--soft); font-weight: 400; letter-spacing: 0; }
-.plan ul { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 7px; font-size: 15px; }
-.plan li::before { content: "— "; color: var(--soft); }
-.plan.star { background: var(--ink); color: var(--paper); }
-.plan.star li::before, .plan.star .price small { color: color-mix(in srgb, var(--paper) 65%, transparent); }
-.plan.star .btn { border-color: var(--paper); color: var(--paper); }
-.plan.star .btn.ink { background: var(--paper); color: var(--ink); }
-.ribbon { position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; background: var(--hl); color: #2b2410; padding: 3px 8px; border-radius: 4px; }
-.plans-note { margin-top: 14px; font-size: 14px; color: var(--soft); }
-
-/* faq */
-.faq { border-top: 1px solid var(--ink); }
-.faq details { border-bottom: 1px solid var(--rule); padding: 20px 0; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; font-family: var(--serif); font-size: 22px; font-weight: 600; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--mono); font-weight: 400; color: var(--soft); transition: transform .2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
+.faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+.faq summary { cursor: pointer; font-size: 18px; font-weight: 600; }
 .faq p { margin: 10px 0 0; color: var(--soft); max-width: 70ch; }
 
-/* fin */
-.end { margin: 100px auto 0; padding: 80px 22px; text-align: center; background: var(--ink); color: var(--paper); border-radius: 28px; }
-.end .mono { color: color-mix(in srgb, var(--paper) 60%, transparent); }
-.end h2 em { color: var(--hl) !important; }
-.end .btn.ink { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.end h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 5.4vw, 66px); letter-spacing: -.035em; line-height: 1; margin: 0 0 22px; }
-.end h2 em { font-weight: 400; color: var(--blue); }
-footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.5px; color: var(--soft); }
+.end { margin: 64px auto 0; padding: 28px 22px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.end p { margin: 0; font-size: 19px; font-weight: 600; }
+footer { border-top: 1px solid var(--rule); padding: 22px 0 46px; font-size: 13.5px; color: var(--soft); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-/* fenêtre d'inscription (démo) */
 .modal { position: fixed; inset: 0; background: rgba(10,9,8,.5); display: none; place-items: center; padding: 16px; z-index: 30; }
 .modal.open { display: grid; }
-.box { background: var(--card); border: 1px solid var(--ink); border-radius: 18px; padding: 26px; max-width: 440px; width: 100%; display: grid; gap: 14px; }
-.box h3 { font-family: var(--serif); font-size: 28px; margin: 0; }
+.box { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 24px; max-width: 440px; width: 100%; display: grid; gap: 12px; }
+.box h3 { font-size: 24px; margin: 0; }
 .box label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
-.box input { font: inherit; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.box input { font: inherit; padding: 11px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.small { font-size: 14px; color: var(--soft); }
 
-/* animations */
-@keyframes up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes tabIn { from { opacity: 0; transform: translateY(40px) rotate(6deg); } to { opacity: 1; transform: rotate(1.6deg); } }
-@keyframes bob { 0%,100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-10px); } }
-@keyframes wiggle { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(-2deg) scale(1.03); } }
-@keyframes marq { to { transform: translateX(-50%); } }
-@keyframes shine { 0% { left: -60%; } 60%,100% { left: 130%; } }
-@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.3); } 100% { transform: scale(1); opacity: 1; } }
-@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.hero > div:first-child > * { animation: up .8s cubic-bezier(.2,.8,.2,1) both; }
-.hero > div:first-child > *:nth-child(2) { animation-delay: .1s; } .hero > div:first-child > *:nth-child(3) { animation-delay: .22s; } .hero > div:first-child > *:nth-child(4) { animation-delay: .34s; } .hero > div:first-child > *:nth-child(5) { animation-delay: .44s; }
-.hero h1 em::after { transform-origin: left; animation: draw 1s .9s cubic-bezier(.6,.1,.2,1) both; }
-.tab { animation: tabIn 1s .25s cubic-bezier(.2,.8,.2,1) both; }
-.fcard { animation: up .8s .7s both, bob 6s 1.5s ease-in-out infinite; }
-.sticky { animation: up .7s 1.1s both, wiggle 4s 2s ease-in-out infinite; }
-.dots i { font-style: normal; display: inline-block; } .dots i.on { animation: pop .5s both; }
-.marq { overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 0; margin-top: 70px; background: var(--card); }
-.marq div { display: flex; gap: 48px; width: max-content; animation: marq 32s linear infinite; font-family: var(--serif); font-size: 26px; font-style: italic; white-space: nowrap; }
-.marq span::after { content: "✦"; font-style: normal; color: var(--red); margin-left: 48px; font-size: 18px; vertical-align: middle; }
-.plan.star { overflow: hidden; } .plan.star::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent); animation: shine 4.5s 1s ease-in-out infinite; pointer-events: none; }
-.btn.ink { position: relative; overflow: hidden; }
-.btn.ink::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,.25), transparent 55%); opacity: 0; transition: opacity .25s; }
-.btn.ink:hover::after { opacity: 1; }
-.row.rv { transform: translateX(-24px); }
-.plans.rv .plan { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; } .plans.rv.in .plan { opacity: 1; transform: none; } .plans.rv.in .plan:nth-child(2) { transition-delay: .1s; } .plans.rv.in .plan:nth-child(3) { transition-delay: .2s; } .plans.rv.in .plan:nth-child(4) { transition-delay: .3s; }
 /* visualiseur 3D intégré */
 #m3dDemo { --surface: var(--card); --surface-2: var(--paper); --line: var(--rule); --brand: var(--blue); --muted: var(--soft); --fg: var(--ink); --action: var(--red); --brand-soft: color-mix(in srgb, var(--blue) 8%, var(--card)); --bad: var(--red); --shadow: none; --ease-out: cubic-bezier(.22,1,.36,1); }
 #m3dDemo .btn.ghost { background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
@@ -260,195 +184,102 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .tri > div:first-child p { color: var(--soft); }
 .tri ul { padding-left: 18px; color: var(--soft); display: grid; gap: 6px; margin: 12px 0 0; }
 @media (max-width: 920px) { .tri { grid-template-columns: 1fr; } }
-/* tout ce qui est inclus */
-.all { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--card); }
-.all > div { padding: 24px 22px 26px; border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
-.all > div:nth-child(-n+3) { border-top: 0; } .all > div:nth-child(3n+1) { border-left: 0; }
-.all h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; }
-.all h3 span { font-family: var(--mono); font-size: 11.5px; color: var(--soft); font-weight: 400; }
-.all ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 15px; color: var(--soft); }
-.all li::before { content: "✓ "; color: var(--green); font-weight: 700; }
-@media (max-width: 920px) { .all { grid-template-columns: 1fr 1fr; } .all > div:nth-child(n) { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); } .all > div:nth-child(2n+1) { border-left: 0; } .all > div:nth-child(-n+2) { border-top: 0; } }
-@media (max-width: 560px) { .all { grid-template-columns: 1fr; } .all > div:nth-child(n) { border-left: 0; border-top: 1px solid var(--rule); } .all > div:first-child { border-top: 0; } }
-/* apparition au défilement */
-.rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv, .plans.rv .plan { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
-
 @media (max-width: 920px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 44px 22px 60px; }
-  .hero > div:last-child { max-width: 560px; width: 100%; margin: 0 auto; }
-  .tab { transform: none; animation: none; }
-  .fcard { right: 0; top: -40px; width: 200px; }
-  .sticky { position: static; transform: none; width: auto; margin: 14px 0 0; display: inline-block; }
-  .facts { grid-template-columns: repeat(2, 1fr); } .facts div:nth-child(3) { border-left: 0; } .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .sec-h, .row { grid-template-columns: 1fr; gap: 8px; }
-  .method { grid-template-columns: 1fr; } .method div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-  .plans { grid-template-columns: 1fr 1fr; } .plan:nth-child(3) { border-left: 0; } .plan:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 0 24px; }
+  .shots { display: grid; grid-template-columns: 1fr; }
+  .all { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr 1fr; } .plan:nth-child(odd) { padding-left: 0; } .plan:nth-child(n+3) { border-top: 1px solid var(--rule); }
   nav { display: none; }
 }
-@media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan { border-left: 0; border-top: 1px solid var(--rule); } .plan:first-child { border-top: 0; } }
-
-/* captures + démo */
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 30px; }
-.shot { margin: 0; }
-.shot .frame { background: var(--ink); border-radius: 22px; padding: 10px; box-shadow: 0 26px 50px -30px rgba(0,0,0,.5); }
-.shot img { display: block; width: 100%; height: auto; border-radius: 13px; background: var(--card); aspect-ratio: 1180 / 820; }
-.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--soft); } .shot figcaption b { color: var(--ink); font-family: var(--serif); font-size: 19px; display: block; }
-.demo { border: 1px solid var(--ink); border-radius: 18px; background: var(--card); overflow: hidden; box-shadow: 0 24px 50px -36px rgba(0,0,0,.5); }
-.demo .dh { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--rule); }
-.demo .dbody { padding: 22px 20px; display: grid; gap: 12px; }
-.demo .dq { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.3; white-space: pre-line; margin: 0; }
-.demo .ditem { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent; padding: 12px 14px; min-height: 48px; border: 1.5px solid var(--rule); border-radius: 10px; cursor: pointer; }
-.demo .ditem b { font-family: var(--mono); font-size: 13px; color: var(--soft); min-width: 14px; padding-top: 2px; }
-.demo .ditem.sel { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 8%, transparent); }
-.demo .ditem.ok { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, transparent); }
-.demo .ditem.ko { border-color: var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); }
-.demo .ditem span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .demo .ditem em { display: block; margin-top: 6px; font-size: 14px; color: var(--soft); font-style: normal; }
-.demo .ditem .v { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; flex: 0 0 auto; }
-.demo .ditem.ok .v { color: var(--green); } .demo .ditem.ko .v { color: var(--red); }
-.demo .dsrc { font-size: 13px; color: var(--soft); }
-.demo .dfoot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; border-top: 1px dashed var(--rule); }
-.demo .dfin { padding: 30px 20px; text-align: center; display: grid; gap: 14px; justify-items: center; }
-.demo .dfin h3 { font-family: var(--serif); font-size: 30px; margin: 0; }
-@media (max-width: 920px) { .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 8px; } .shot { flex: 0 0 82%; scroll-snap-align: center; } .shot.rv { opacity: 1; transform: none; } }
-/* ===== clarté ===== */
-body { background-image: none; }
-.heroshot { background: var(--ink); border-radius: 22px; padding: 10px; box-shadow: 0 30px 60px -34px rgba(0,0,0,.5); animation: up .9s .2s cubic-bezier(.2,.8,.2,1) both; }
-.heroshot img { display: block; width: 100%; height: auto; border-radius: 13px; aspect-ratio: 1180 / 820; background: var(--card); }
-.hero p.lead { max-width: 30ch; }
-.sec-h { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
-.sec-h .mono::before { display: none; content: none; }
-.sec-h h2 { font-size: clamp(30px, 4vw, 44px); }
-section { padding: 72px 0 8px; }
-.all { border: 0; border-radius: 0; background: none; gap: 30px 40px; }
-.all > div, .all > div:nth-child(n) { border: 0 !important; padding: 0; }
-.all h3 { font-size: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
-.all h3 span { display: none; }
-.all ul { gap: 6px; }
-.facts { margin-top: 10px; }
-.faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+@media (max-width: 560px) { .plans { grid-template-columns: 1fr; } .plan, .plan + .plan { padding-left: 0; border-top: 1px solid var(--rule); } .plan:first-child { border-top: 0; } }
 @media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
-/* ===== animations v2 ===== */
-.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--blue), var(--red)); z-index: 50; }
-.heroshot { transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
-.heroshot img { transition: transform .25s ease-out; }
-@keyframes floatY { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-.heroshot.idle { animation: up .9s .2s cubic-bezier(.2,.8,.2,1) both, floatY 7s 1.4s ease-in-out infinite; }
-.w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(4px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1), filter .6s; }
-.sec-h.in .w { opacity: 1; transform: none; filter: none; }
-.shot { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.shot.rv { opacity: 0; transform: translateY(24px) scale(.96); }
-.shot.rv.in { opacity: 1; transform: none; }
-.shot .frame { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-@media (hover: hover) { .shot:hover .frame { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 36px 60px -34px rgba(0,0,0,.55); } }
-.all li { opacity: 0; transform: translateX(-10px); transition: opacity .45s, transform .45s; }
-.all li::before { display: inline-block; transform: scale(0); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
-.all > div.in li { opacity: 1; transform: none; }
-.all > div.in li::before { transform: scale(1); }
-.all > div.in li:nth-child(2), .all > div.in li:nth-child(2)::before { transition-delay: .12s; }
-.all > div.in li:nth-child(3), .all > div.in li:nth-child(3)::before { transition-delay: .24s; }
-.plan { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .2s; }
-@media (hover: hover) { .plan:hover { transform: translateY(-6px); } }
-.faq details[open] p { animation: up .4s ease-out both; }
-.btn { transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .15s, color .15s, box-shadow .2s; }
-.btn:active { transform: scale(.96); }
-@media (prefers-reduced-motion: reduce) { .progress { display: none; } .w, .all li, .shot.rv { opacity: 1 !important; transform: none !important; filter: none !important; } .heroshot.idle { animation: none; } }
 </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<div class="proto">PROTOTYPE · DÉMONSTRATION · AUCUN PAIEMENT RÉEL</div>
+<div class="proto">Prototype de démonstration : aucun paiement réel.</div>
 <header><div class="wrap">
-  <a class="logo" href="#">Réussir <i>PASS</i></a>
-  <nav><a href="#appli">L’appli</a><a href="#tout">Tout inclus</a><a href="#essai">Essayer</a><a href="#offres">Offres</a><a href="#faq">Questions</a></nav>
+  <a class="logo" href="#">Réussir PASS</a>
+  <nav><a href="#appli">L’appli</a><a href="#tout">Contenu</a><a href="#essai">Essayer</a><a href="#offres">Tarifs</a><a href="#faq">Questions</a></nav>
   <a class="login" href="../?compte=login">Se connecter</a><a class="btn sm" href="paiement.html?plan=mensuel">Essai gratuit</a>
 </div></header>
 
 <main>
   <div class="wrap hero">
     <div>
-      <span class="mono">Pour les étudiants en PASS · Lyon-Est</span>
-      <h1>Ce que tu révises, <em>tu le retiens.</em></h1>
-      <p class="lead">Annales corrigées, ancrage, flashcards et embryologie en 3D. Tout pour le PASS, au même endroit.</p>
-      <div class="cta"><button class="btn ink" data-plan="essai">Essayer 7 jours, gratuit</button><a class="btn" href="#offres">Voir les prix</a></div>
-      <div class="note">Sans carte bancaire pour l’essai · sur iPad, téléphone et ordinateur</div>
+      <h1>Réviser le PASS avec les annales de Lyon-Est</h1>
+      <p class="lead">Annales corrigées, sessions d’ancrage, flashcards, embryologie en 3D et histologie, dans une seule application pour les étudiants en PASS.</p>
+      <div class="cta"><button class="btn ink" data-plan="essai">Essayer 7 jours gratuitement</button><a class="btn" href="#offres">Voir les tarifs</a></div>
+      <div class="note">Sans carte bancaire pour l’essai. Fonctionne sur iPad, téléphone et ordinateur.</div>
     </div>
-    <div class="heroshot idle"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage dans l’appli" width="1180" height="820"></div>
+    <div class="heroshot"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage dans l’appli" width="1180" height="820"></div>
   </div>
 
-  <div class="wrap"><div class="facts rv">
-    <div><b>5</b><span>UE couvertes</span></div>
-    <div><b>4 300+</b><span>questions corrigées, issues de 131 épreuves et banques</span></div>
-    <div><b>5</b><span>modèles 3D : 4 semaines d’embryologie et l’appareil circulatoire</span></div>
-    <div><b>120</b><span>coupes d’histologie à reconnaître</span></div>
-  </div></div>
-
   <section id="appli"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="01">Dans l’appli</span><h2>Voilà <em>à quoi ça ressemble.</em></h2></div>
+    <h2>Captures de l’application</h2>
     <div class="shots">
-      <figure class="shot rv"><div class="frame"><img src="img/appli-epreuve.webp" alt="Une épreuve en cours de correction, item par item" width="1180" height="820" loading="lazy"></div><figcaption><b>La correction, item par item</b>Chaque proposition est corrigée avec l’explication du cours.</figcaption></figure>
-      <figure class="shot rv"><div class="frame"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage" width="1180" height="820" loading="lazy"></div><figcaption><b>L’ancrage</b>Une question est acquise après trois réussites.</figcaption></figure>
-      <figure class="shot rv"><div class="frame"><img src="img/appli-3d.webp" alt="Un modèle 3D d’embryologie" width="1180" height="820" loading="lazy"></div><figcaption><b>L’embryologie en 3D</b>Les premières semaines, jour par jour.</figcaption></figure>
-      <figure class="shot rv"><div class="frame"><img src="img/appli-histo.webp" alt="Une coupe d’histologie à reconnaître" width="1180" height="820" loading="lazy"></div><figcaption><b>L’histologie</b>Reconnaître la coupe, puis comparer avec le cours.</figcaption></figure>
+      <figure class="shot"><img src="img/appli-epreuve.webp" alt="Une épreuve en cours de correction, item par item" width="1180" height="820" loading="lazy"><figcaption><b>La correction, item par item</b>Chaque proposition est corrigée avec l’explication du cours.</figcaption></figure>
+      <figure class="shot"><img src="img/appli-ancrage.webp" alt="Une session d’ancrage" width="1180" height="820" loading="lazy"><figcaption><b>L’ancrage</b>Une question est acquise après trois réussites.</figcaption></figure>
+      <figure class="shot"><img src="img/appli-3d.webp" alt="Un modèle 3D d’embryologie" width="1180" height="820" loading="lazy"><figcaption><b>L’embryologie en 3D</b>Les premières semaines, jour par jour.</figcaption></figure>
+      <figure class="shot"><img src="img/appli-histo.webp" alt="Une coupe d’histologie à reconnaître" width="1180" height="820" loading="lazy"><figcaption><b>L’histologie</b>Reconnaître la coupe, puis comparer avec le cours.</figcaption></figure>
     </div>
   </div></section>
 
   <section id="tout"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="02">Tout ce qui est inclus</span><h2>Une seule appli, <em>tout le programme.</em></h2></div>
+    <h2>Contenu de l’application</h2>
     <div class="all">
-      <div class="rv"><h3>S’entraîner <span>QCM</span></h3><ul><li>Annales corrigées, mode examen chronométré ou entraînement</li><li>Correction item par item et note sur 20</li><li>Questions par matière et par chapitre</li></ul></div>
-      <div class="rv"><h3>Sessions sur mesure <span>Flash</span></h3><ul><li>Session flash : tu choisis chapitres et nombre de questions</li><li>Flash tutorat sur les banques</li><li>Mélange plusieurs cours en une seule session</li></ul></div>
-      <div class="rv"><h3>Ancrage <span>Mémoire</span></h3><ul><li>Questions de cours qui reviennent le plus</li><li>Chaque question à réussir 3 fois</li><li>Ancrage tutorat</li></ul></div>
-      <div class="rv"><h3>Flashcards <span>Révision espacée</span></h3><ul><li>Tes questions ratées deviennent des cartes</li><li>Répétition espacée : à revoir, difficile, moyen, facile</li><li>Crée tes propres paquets recto / verso</li></ul></div>
-      <div class="rv"><h3>Embryologie 3D <span>Interactif</span></h3><ul><li>4 semaines de développement, jour par jour</li><li>Appareil cardio-vasculaire en 3D</li><li>Coupes transversale et sagittale</li></ul></div>
-      <div class="rv"><h3>Histologie <span>Coupes</span></h3><ul><li>120 coupes tirées des cours</li><li>Nom, localisation et caractéristiques</li><li>Objectifs du cours par chapitre</li></ul></div>
-      <div class="rv"><h3>Organisation <span>Planning</span></h3><ul><li>Calendrier de révision et séances répétées</li><li>Tableau de bord « Aujourd’hui »</li><li>Séances qui ouvrent directement la bonne rubrique</li></ul></div>
-      <div class="rv"><h3>Sur mesure <span>Tes cours</span></h3><ul><li>Envoie un PDF : flashcards, QCM ou fiche de synthèse</li><li>Importe tes propres documents</li><li>Ajuste les énoncés et réponses à ta façon</li></ul></div>
-      <div class="rv"><h3>Partout <span>Compte</span></h3><ul><li>iPad, téléphone et ordinateur</li><li>Progression synchronisée entre tes appareils</li><li>Thème clair et sombre</li></ul></div>
+      <div><h3>S’entraîner</h3><ul><li>Annales corrigées, mode examen chronométré ou entraînement</li><li>Correction item par item et note sur 20</li><li>Questions par matière et par chapitre</li></ul></div>
+      <div><h3>Sessions sur mesure</h3><ul><li>Session flash : tu choisis chapitres et nombre de questions</li><li>Flash tutorat sur les banques</li><li>Mélange plusieurs cours en une seule session</li></ul></div>
+      <div><h3>Ancrage</h3><ul><li>Questions de cours qui reviennent le plus</li><li>Chaque question à réussir 3 fois</li><li>Ancrage tutorat</li></ul></div>
+      <div><h3>Flashcards</h3><ul><li>Tes questions ratées deviennent des cartes</li><li>Répétition espacée : à revoir, difficile, moyen, facile</li><li>Crée tes propres paquets recto / verso</li></ul></div>
+      <div><h3>Embryologie 3D</h3><ul><li>4 semaines de développement, jour par jour</li><li>Appareil cardio-vasculaire en 3D</li><li>Coupes transversale et sagittale</li></ul></div>
+      <div><h3>Histologie</h3><ul><li>120 coupes tirées des cours</li><li>Nom, localisation et caractéristiques</li><li>Objectifs du cours par chapitre</li></ul></div>
+      <div><h3>Organisation</h3><ul><li>Calendrier de révision et séances répétées</li><li>Tableau de bord « Aujourd’hui »</li><li>Séances qui ouvrent directement la bonne rubrique</li></ul></div>
+      <div><h3>Tes propres cours</h3><ul><li>Envoie un PDF : flashcards, QCM ou fiche de synthèse</li><li>Importe tes propres documents</li><li>Ajuste les énoncés et réponses à ta façon</li></ul></div>
+      <div><h3>Comptes</h3><ul><li>iPad, téléphone et ordinateur</li><li>Progression synchronisée entre tes appareils</li><li>Thème clair et sombre</li></ul></div>
     </div>
   </div></section>
 
   <section id="essai"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="03">Essaie maintenant</span><h2>Cinq questions, <em>sans compte.</em></h2></div>
-    <div class="demo rv" id="demo" aria-live="polite">
-      <div class="dh"><span class="mono" id="dn"></span><span class="anc" style="border:0;padding:0"><span id="dtxt"></span><span class="dots" id="ddots" aria-hidden="true"></span></span></div>
+    <h2>Essayer cinq questions, sans compte</h2>
+    <div class="demo" id="demo" aria-live="polite">
+      <div class="dh"><span id="dn"></span><span id="dtxt"></span></div>
       <div class="dbody" id="dbody"></div>
       <div class="dfoot"><span class="dsrc" id="dsrc"></span><button class="btn ink" id="dgo">Corriger</button></div>
     </div>
   </div></section>
 
   <section id="demo3d"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="04">Essaie la 3D</span><h2>Touche, tourne, <em>coupe.</em></h2></div>
-    <div class="tri rv">
-      <div><p>La 3e semaine, comme dans l’appli : fais-la tourner, change de jour.</p>
-        <p style="margin-top:16px"><a class="btn ink" href="#offres">Débloquer les 5 modèles</a><br><span class="small" style="display:inline-block;margin-top:8px;font-size:14px;color:var(--soft)">Inclus dans toutes les formules payantes.</span></p></div>
+    <h2>Modèle 3D de la 3e semaine</h2>
+    <div class="tri">
+      <div><p>Le même modèle que dans l’appli : tu peux le faire tourner et changer de jour.</p>
+        <p style="margin-top:16px"><a class="btn ink" href="#offres">Voir les formules avec les 5 modèles</a><br><span class="small" style="display:inline-block;margin-top:8px">Inclus dans toutes les formules payantes.</span></p></div>
       <div id="m3dDemo"><div class="m3d-load" style="min-height:300px;display:grid;place-items:center;color:var(--soft)">Chargement du modèle 3D…</div></div>
     </div>
   </div></section>
 
   <section id="offres"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="05">Les offres</span><h2>Moins cher <em>qu’un manuel.</em></h2></div>
-    <div class="plans rv">
-      <div class="plan"><h3>Découverte</h3><div class="price">0 € <small>toujours</small></div>
+    <h2>Tarifs</h2>
+    <div class="plans">
+      <div class="plan"><h3>Découverte</h3><div class="price">0 € <small>sans limite de durée</small></div>
         <ul><li>1 annale par UE</li><li>Flashcards de tes erreurs</li><li>Planning</li></ul>
         <button class="btn" data-plan="gratuit">Créer un compte</button></div>
-      <div class="plan"><h3>Mensuel</h3><div class="price">6,99 € <small>/ mois</small></div>
+      <div class="plan"><h3>Mensuel</h3><div class="price">6,99 € <small>par mois</small></div>
         <ul><li>Tout le contenu</li><li>Sessions flash et ancrage</li><li>3D et histologie</li><li>Sans engagement</li></ul>
         <button class="btn" data-plan="mensuel">Essayer 7 jours</button></div>
-      <div class="plan star"><span class="ribbon">Le plus logique</span><h3>Semestre</h3><div class="price">34 € <small>/ semestre</small></div>
+      <div class="plan"><h3>Semestre</h3><div class="price">34 € <small>par semestre</small></div>
         <ul><li>Tout le mensuel</li><li>Jusqu’à la fin du concours</li><li>Environ 6 € par mois</li></ul>
+        <span class="reco">Formule recommandée</span>
         <button class="btn ink" data-plan="semestre">Choisir le semestre</button></div>
-      <div class="plan"><h3>Année PASS</h3><div class="price">49 € <small>/ an</small></div>
-        <ul><li>Les deux semestres</li><li>3 demandes sur mesure / mois</li><li>Environ 4 € par mois</li></ul>
+      <div class="plan"><h3>Année PASS</h3><div class="price">49 € <small>par an</small></div>
+        <ul><li>Les deux semestres</li><li>3 demandes sur mesure par mois</li><li>Environ 4 € par mois</li></ul>
         <button class="btn" data-plan="annuel">Choisir l’année</button></div>
     </div>
-    <p class="plans-note">Prix de démonstration. Paiement sécurisé, résiliable à tout moment depuis ton compte.</p>
+    <p class="plans-note">Prix de démonstration. Résiliable à tout moment depuis ton compte.</p>
   </div></section>
 
   <section id="faq"><div class="wrap">
-    <div class="sec-h rv"><span class="mono" data-n="06">Questions</span><h2>Ce qu’on <em>nous demande.</em></h2></div>
-    <div class="faq rv">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
       <details><summary>C’est pour quelle fac ?</summary><p>Le contenu suit le programme du PASS de Lyon-Est : les annales et les banques de QCM viennent de cette faculté. Les outils (ancrage, flashcards, 3D, planning) servent à tout étudiant en PASS ou en LAS.</p></details>
       <details><summary>L’essai gratuit, comment ça marche ?</summary><p>7 jours avec tout le contenu, sans carte bancaire. À la fin, tu choisis une formule ou tu restes en Découverte, gratuite.</p></details>
       <details><summary>Ça remplace une prépa ?</summary><p>C’est un outil d’entraînement, pas des cours. Il te fait travailler les annales et retenir le cours, à ton rythme, pour bien moins cher qu’une prépa.</p></details>
@@ -461,21 +292,20 @@ section { padding: 72px 0 8px; }
     </div>
   </div></section>
 
-  <div class="wrap end rv">
-    <span class="mono">Prêt ?</span>
-    <h2>Le concours se prépare <em>aujourd’hui.</em></h2>
+  <div class="wrap end">
+    <p>Tu peux commencer par l’essai de 7 jours.</p>
     <button class="btn ink" data-plan="essai">Commencer l’essai gratuit</button>
   </div>
 </main>
 <footer><div class="wrap"><span>Réussir PASS · prototype</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span></div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
-  <span class="mono" id="mp"></span>
+  <span class="small" id="mp"></span>
   <h3 id="mt">Créer ton compte</h3>
   <label>Prénom<input autocomplete="given-name"></label>
   <label>E-mail<input type="email" autocomplete="email"></label>
   <button class="btn ink" id="mgo">Continuer</button><button class="btn" id="mx">Fermer</button>
-  <span style="font-size:13px;color:var(--soft)">Démonstration : rien n’est envoyé, aucun paiement n’est demandé.</span>
+  <span class="small">Démonstration : rien n’est envoyé, aucun paiement n’est demandé.</span>
 </div></div>
 <script>
 const P = { essai: 'Essai gratuit · 7 jours', gratuit: 'Découverte · 0 €', mensuel: 'Mensuel · 6,99 €/mois · 7 jours offerts', semestre: 'Semestre · 34 €', annuel: 'Année PASS · 49 €' };
@@ -485,44 +315,13 @@ document.getElementById('mx').onclick = () => m.classList.remove('open');
 m.onclick = e => { if (e.target === m) m.classList.remove('open'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') m.classList.remove('open'); });
 document.getElementById('mgo').onclick = () => { document.getElementById('mt').textContent = 'Merci !'; document.getElementById('mp').textContent = 'Ici s’ouvrirait le paiement sécurisé'; };
-const dots = document.getElementById('dots'), atxt = document.getElementById('anctxt');
-if (dots && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let n = 2; setInterval(() => { n = n >= 3 ? 1 : n + 1; dots.innerHTML = [0,1,2].map(i => '<i class="' + (i === n - 1 ? 'on' : '') + '">' + (i < n ? '●' : '○') + '</i>').join(''); atxt.textContent = n === 3 ? 'Ancrée ✓' : 'Réussie ' + n + ' fois sur 3'; }, 2200);
-}
-const count = el => { const t = el.textContent, num = parseInt(t.replace(/\D/g, ''), 10), plus = t.includes('+'); if (!num) return; const t0 = performance.now(), d = 1400; const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(num * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString('fr-FR') + (plus ? '+' : ''); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-document.querySelectorAll('.btn.ink').forEach(b => b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
 let m3dLoaded = false;
 const loadM3D = () => { if (m3dLoaded) return; m3dLoaded = true; const sc = document.createElement('script'); sc.src = '../model3d.js'; sc.onload = () => { const host = document.getElementById('m3dDemo'); host.innerHTML = ''; if (window.Model3D) window.Model3D.open(host, 2, { esc: t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), stage: 3 }); }; sc.onerror = () => { document.getElementById('m3dDemo').textContent = 'Le modèle 3D est disponible dans l’appli.'; }; document.body.appendChild(sc); };
 const dio = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadM3D(); dio.disconnect(); } }, { rootMargin: '300px' }) : null; if (dio) dio.observe(document.getElementById('demo3d')); else loadM3D(); window.addEventListener('load', () => setTimeout(loadM3D, 3500));
-/* titres mot à mot */
-document.querySelectorAll('.sec-h h2').forEach(h => {
-  let i = 0;
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const sp = document.createElement('span'); sp.className = 'w'; sp.style.transitionDelay = (i++ * 70) + 'ms'; sp.textContent = t; f.appendChild(sp); } }); n.replaceWith(f); }
-    else if (n.nodeType === 1) walk(n);
-  });
-  walk(h);
-});
-/* barre de progression de lecture */
-const bar = document.querySelector('.progress');
-const onScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; };
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-/* capture du héros qui suit le pointeur */
-const hs = document.querySelector('.heroshot');
-if (hs && matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  hs.parentElement.addEventListener('pointermove', e => { const r = hs.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; hs.classList.remove('idle'); hs.style.transform = 'perspective(1100px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 6) + 'deg)'; });
-  hs.parentElement.addEventListener('pointerleave', () => { hs.style.transform = ''; hs.classList.add('idle'); });
-}
-/* familles « tout inclus » observées une à une */
-document.querySelectorAll('.all > div').forEach(d => d.classList.add('rv'));
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.classList.contains('facts')) e.target.querySelectorAll('b').forEach(count); io.unobserve(e.target); } }), { threshold: .12 }) : null;
-document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
-
 (() => {
 const Q = [{"src":"UE4 · Contrôle continu 2025-2026 · question 16","stem":"Concernant les règles de prescription :\nParmi les types d’ordonnances réglementairement définis en France, laquelle(lesquelles) existe(nt) ?","items":[{"l":"A","t":"L’ordonnance simple.","ok":true,"c":"Utilisées pour la majorité des prescriptions."},{"l":"B","t":"L’ordonnance bizone.","ok":true,"c":"Utilisées en cas d’ALD, partie du haut pour l’ALD et celle du bas pour prescription ponctuelle."},{"l":"C","t":"Lordonnance sécurisée.","ok":true,"c":"Utilisées pour les médicaments dangereux/à fort potentiel addictif."},{"l":"D","t":"L’ordonnance hospitalière.","ok":false,"c":"N’existe pas."},{"l":"E","t":"L’ordonnance d’exception.","ok":true,"c":"Utilisées pour les médicaments très coûteux."}]},{"src":"UE1 · Contrôle continu 2025-2026 · question 7","stem":"Vaccination : Parmi les propositions suivantes, laquelle(lesquelles) concerne(nt) des déterminants de l’hésitation vaccinale ?","items":[{"l":"A","t":"La ruptures de stock de vaccins","ok":false,"c":"elle dépend de la disponibilité et de l’accès aux vaccins, ce qui n’entre pas dans la définition de l’hésitation vaccinale"},{"l":"B","t":"L’accessibilité financière","ok":true,"c":"même si aujourd’hui certains vaccins sont remboursés"},{"l":"C","t":"Les industriels du vaccin","ok":true,"c":"la peur de la surconsommation et d’un business autour des vaccins (« lobbies pharmaceutiques »)"},{"l":"D","t":"Les effets indésirables liés aux vaccins","ok":true,"c":"même s’il a été démontré qu’ils sont rares, des rumeurs et des fausses théories circulent encore"},{"l":"E","t":"La littératie en santé","ok":true,"c":"les patients avec un faible niveau de littératie en santé n’ont pas forcément à accès à la prévention et à l’information autour de la vaccination"}]},{"src":"UE2 · Contrôle continu 2025-2026 · question 7","stem":"Parmi les propositions suivantes, quel(s) est(sont) les éléments nécessaire(s) à la réplication chez les procaryotes :","items":[{"l":"A","t":"Gyrase","ok":true,"c":"la gyrase est une topoisomérase de type 2 qui agit dans sur les 2 brins d’ADN permettant de modifier l’état d’enroulement de l’ADN pour induire ou supprimer des surenroulements positifs. Dans le cas du passage de l’hélicase, elles vont supprimer des surenroulements positifs (= induire des surenroulements négatifs)."},{"l":"B","t":"Polyadénylate cyclase","ok":false,"c":"La polydéanylate cyclase code pour la queue poly A mais celle-ci reste absente chez les procaryotes."},{"l":"C","t":"ADN matrice double-brin","ok":true,"c":"Celui-ci sert de modèle pour la réplication du nouveau brin fils."},{"l":"D","t":"Primase","ok":true,"c":"la primase synthétise l’amorce d’ARN nécessaire pour la fixation de l’ADNpol car cette dernière a besoin d’une extrémité 3’OH libre pour se fixer."},{"l":"E","t":"Séquence de kozak","ok":false,"c":"doublement faux même car d’une part ceci concerne uniquement les eucaryotes. Et d’autre part, cette séquence sert à l’initiation de la traduction (pour savoir quel AUG est le codon initiateur)."}]},{"src":"UE3 · Contrôle continu 2022-2023 · question 8","stem":"La survie des patients atteints d'une maladie M à très forte mortalité est correctement ajustée par un modèle de survie exponentiel. Le taux annuel de mortalité est estimé à 0,9163 an-1. Quelle est la valeur prédite de la survie à 3 ans (en % et arrondie à la seconde décimale) ?","items":[{"l":"A","t":"6,40 %","ok":true,"c":"Nous calculons avec la formule : S(t) = e^(−λt) = e^(−0,9163×3) = 0,06399. Soit environ 6,40%."},{"l":"B","t":"3,80 %","ok":false,"c":"cf réponse A."},{"l":"C","t":"0,59 %","ok":false,"c":"cf réponse A."},{"l":"D","t":"5,18 %","ok":false,"c":"cf réponse A."},{"l":"E","t":"15,30 %","ok":false,"c":"cf réponse A."}]},{"src":"UE5 · Contrôle continu 2025-2026 · question 1","stem":"A propos de la transgénèse, indiquez-la ou les affirmation(s) correcte(s) parmi les propositions suivantes.","items":[{"l":"A","t":"La transgénèse classique permet une insertion ciblée dans le génome.","ok":false,"c":"Elle est aléatoire."},{"l":"B","t":"La transgénèse classique est suffisamment efficace pour être réalisée directement dans l’ovocyte de souris.","ok":true,"c":"Dans le pronucléus d’un ovocyte fécondé donc vrai."},{"l":"C","t":"La transgénèse classique repose sur la technologie du CRISPR/Cas9.","ok":false,"c":"Dans la transgénèse par recombinaison homologue."},{"l":"D","t":"La transgénèse classique permet de réaliser un « Knock-in ».","ok":true,"c":"Tout à fait."},{"l":"E","t":"La transgénèse classique permet d’étudier l’activité d’un promoteur.","ok":true,"c":"On peut en effet étudier son activité grâce à un gène rapporteur et voir dans quels tissus il s’exprime par exemple."}]}];
 let i = 0, done = false, score = 0; const sel = new Set();
 const $ = id => document.getElementById(id), esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const dots = n => [0,1,2].map(k => k < n ? '●' : '○').join('');
 function render() {
   const q = Q[i]; sel.clear(); done = false;
   $('dn').textContent = 'Question ' + (i + 1) + ' / ' + Q.length;
@@ -530,7 +329,7 @@ function render() {
   $('dbody').innerHTML = '<p class="dq">' + esc(q.stem) + '</p>' + q.items.map((it, k) => '<button type="button" class="ditem" data-k="' + k + '" aria-pressed="false"><b>' + it.l + '</b><span>' + esc(it.t) + '</span></button>').join('');
   $('dbody').querySelectorAll('.ditem').forEach(b => b.onclick = () => { if (done) return; const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); b.setAttribute('aria-pressed', sel.has(k)); });
   $('dgo').textContent = 'Corriger'; $('dgo').style.display = '';
-  $('dtxt').textContent = 'Ancrage'; $('ddots').textContent = dots(score);
+  $('dtxt').textContent = 'Ancrage : ' + score + ' sur 3';
 }
 function correct() {
   const q = Q[i]; let all = true;
@@ -538,15 +337,15 @@ function correct() {
     const it = q.items[k], right = sel.has(k) === it.ok; if (!right) all = false;
     b.classList.remove('sel'); b.classList.add(right ? 'ok' : 'ko');
     b.querySelector('span').insertAdjacentHTML('beforeend', '<em>' + (it.ok ? 'Vrai' : 'Faux') + (it.c ? ' : ' + esc(it.c) : '') + '</em>');
-    b.insertAdjacentHTML('beforeend', '<span class="v">' + (right ? '✓ juste' : '✗ à revoir') + '</span>');
+    b.insertAdjacentHTML('beforeend', '<span class="v">' + (right ? 'Juste' : 'À revoir') + '</span>');
   });
   done = true; if (all) score = Math.min(3, score + 1);
-  $('ddots').textContent = dots(score); $('dtxt').textContent = all ? 'Réussie, l’ancrage avance' : 'Pas encore ancrée';
+  $('dtxt').textContent = all ? 'Ancrage : ' + score + ' sur 3, la question est réussie' : 'Ancrage : ' + score + ' sur 3, la question n’est pas encore ancrée';
   $('dgo').textContent = i < Q.length - 1 ? 'Question suivante' : 'Terminer';
 }
 function fin() {
   $('dn').textContent = 'Terminé'; $('dsrc').textContent = '';
-  $('dbody').innerHTML = '<div class="dfin"><h3>' + (score ? 'Ça commence à s’ancrer.' : 'Reviens-y : c’est le principe.') + '</h3><p style="margin:0;color:var(--soft);max-width:44ch">Dans l’appli, une question revient jusqu’à ce que tu la réussisses trois fois. Essaie avec tout le contenu.</p><a class="btn ink" href="paiement.html?plan=mensuel">Essayer 7 jours, gratuit</a></div>';
+  $('dbody').innerHTML = '<div class="dfin"><h3>' + 'Les cinq questions sont terminées.' + '</h3><p style="margin:0;color:var(--soft);max-width:52ch">Dans l’appli, une question revient jusqu’à ce que tu la réussisses trois fois. Essaie avec tout le contenu.</p><a class="btn ink" href="paiement.html?plan=mensuel">Essayer 7 jours gratuitement</a></div>';
   $('dgo').style.display = 'none';
 }
 $('dgo').onclick = () => { if (!done) { correct(); } else if (i < Q.length - 1) { i++; render(); } else fin(); };

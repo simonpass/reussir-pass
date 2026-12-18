@@ -7,30 +7,30 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d1b18%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-family=%27Georgia,serif%27 font-size=%2742%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23fbf9f4%27%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root { --paper: #fbf9f4; --card: #ffffff; --ink: #1d1b18; --soft: #6b665d; --rule: #e6dfd2; --blue: #1f4f7a; --red: #b8452a; --green: #2f6e4a; --hl: #f4d77a; --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", monospace; }
+:root { --paper: #ffffff; --card: #ffffff; --ink: #1c2329; --soft: #55636e; --rule: #d7dee4; --blue: #1d5d82; --red: #b3362f; --green: #2f7d4f; --hl: #fff3c4; --serif: "IBM Plex Sans", system-ui, sans-serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Sans", system-ui, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.5; }
-.proto { border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11.5px; text-align: center; padding: 7px 12px; color: var(--soft); letter-spacing: .04em; }
+.proto { border-bottom: 1px solid var(--rule); font-size: 13px; text-align: center; padding: 7px 12px; color: var(--soft); }
 header { border-bottom: 1px solid var(--rule); background: var(--card); }
 header .w { max-width: 1040px; margin: 0 auto; padding: 0 22px; min-height: 62px; display: flex; align-items: center; justify-content: space-between; }
-.logo { font-family: var(--serif); font-weight: 800; font-size: 21px; text-decoration: none; color: var(--ink); } .logo i { font-weight: 400; color: var(--red); }
+.logo { font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
 .secure { font-size: 13.5px; color: var(--soft); display: flex; gap: 6px; align-items: center; }
 main { max-width: 1040px; margin: 0 auto; padding: 34px 22px 70px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; align-items: start; }
-h1 { font-family: var(--serif); font-weight: 600; font-size: 36px; letter-spacing: -.025em; margin: 0 0 6px; }
-.steps { display: flex; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--soft); margin-bottom: 22px; text-transform: uppercase; letter-spacing: .04em; }
+h1 { font-weight: 700; font-size: 32px; margin: 0 0 6px; }
+.steps { display: flex; gap: 8px; font-size: 14px; color: var(--soft); margin-bottom: 20px; }
 .steps b { color: var(--ink); }
-.box { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; display: grid; gap: 14px; margin-bottom: 16px; }
+.box { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 22px; display: grid; gap: 14px; margin-bottom: 16px; }
 .box h2 { font-family: var(--serif); font-size: 21px; margin: 0; }
 label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
-input { font: inherit; padding: 12px 13px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); width: 100%; }
-input:disabled { color: var(--soft); background: repeating-linear-gradient(-45deg, var(--paper), var(--paper) 6px, #f4f0e7 6px, #f4f0e7 12px); }
+input { font: inherit; padding: 12px 13px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); width: 100%; }
+input:disabled { color: var(--soft); background: #eef2f5; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .methods button { font: inherit; font-weight: 600; font-size: 14.5px; padding: 12px 8px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; }
 .methods button.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.pay { min-height: 52px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+.pay { min-height: 52px; border-radius: 6px; border: 0; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
 .demo { font-size: 13px; color: var(--soft); background: #fff8dc; border: 1px dashed #d8c27a; border-radius: 10px; padding: 10px 12px; }
 .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--soft); } .chk input { width: 18px; height: 18px; margin-top: 3px; }
 aside .box { position: sticky; top: 20px; }
@@ -43,8 +43,8 @@ aside .box { position: sticky; top: 20px; }
 .ok { text-align: center; padding: 60px 22px; display: grid; gap: 14px; justify-items: center; }
 .ok .seal { width: 76px; height: 76px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 36px; }
 .ok h1 { font-size: 42px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; }
-.btn.ink { background: var(--ink); color: var(--paper); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; }
+.btn.ink { background: var(--blue); border-color: var(--blue); color: #fff; }
 .parr { margin-top: 10px; width: min(520px, 100%); text-align: left; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 10px; }
 .parr h2 { font-family: var(--serif); font-size: 21px; margin: 0; }
 .parr .cp { display: flex; gap: 8px; } .parr .cp input { min-width: 0; font-family: var(--mono); font-size: 13.5px; }
@@ -55,12 +55,12 @@ html, body { overflow-x: clip; }
 </style>
 </head>
 <body>
-<div class="proto">PROTOTYPE · PAIEMENT SIMULÉ · AUCUNE DONNÉE ENVOYÉE</div>
-<header><div class="w"><a class="logo" href="./">Réussir <i>PASS</i></a><span class="secure">🔒 Paiement sécurisé</span></div></header>
+<div class="proto">Prototype : paiement simulé, aucune donnée envoyée</div>
+<header><div class="w"><a class="logo" href="./">Réussir PASS</a><span class="secure">Paiement sécurisé</span></div></header>
 
 <main id="checkout">
   <div>
-    <div class="steps"><b>1 · Compte</b> → <b>2 · Paiement</b> → 3 · Confirmation</div>
+    <div class="steps"><b>Étape 1 : compte</b>, <b>étape 2 : paiement</b>, étape 3 : confirmation</div>
     <h1>Finaliser l’abonnement</h1>
     <p style="color:var(--soft);margin:0 0 22px">Ton accès est ouvert dès la confirmation, sur tous tes appareils.</p>
     <div class="box"><h2>Ton compte</h2>
@@ -94,7 +94,7 @@ html, body { overflow-x: clip; }
 
 <div id="done" class="ok" hidden>
   <div class="seal">✓</div>
-  <span style="font-family:var(--mono);font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em">3 · Confirmation</span>
+  <span style="font-size:14px;color:var(--soft)">Étape 3 : confirmation</span>
   <h1>Bienvenue !</h1>
   <p style="color:var(--soft);max-width:46ch" id="donetxt"></p>
   <a class="btn ink" href="../?app=1">Ouvrir l’appli</a>
