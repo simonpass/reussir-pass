@@ -5,7 +5,8 @@
   const CFG = window.SUPA || {};
   const ON = !!(CFG.url && CFG.anon);
   const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.min.js';
-  let sb = null, user = null, profile = null, ready = null, pushT = null, syncing = false;
+  let sb = null, user = null, profile = null, abo = null, ready = null, pushT = null, syncing = false, loaded = false;
+  const PAY = CFG.paywall === true;
   const U = () => window.UE4, I = () => window.UE4Import;
 
   function loadLib() {
@@ -26,14 +27,56 @@
   }
   let recovery = false;
   async function setUser(u, announce = true) {
-    user = u; profile = null;
+    user = u; profile = null; abo = null; admin = null;
     if (u) {
-      const { data } = await sb.from('profiles').select('prenom, nom, email').eq('id', u.id).maybeSingle();
+      const { data } = await sb.from('profiles').select('prenom, nom, email, essai_fin').eq('id', u.id).maybeSingle();
       profile = data || { prenom: (u.user_metadata || {}).prenom || '', nom: (u.user_metadata || {}).nom || '', email: u.email };
+      await loadAbo();
       await pull();
     }
+    loaded = true;
     document.dispatchEvent(new CustomEvent('compte', { detail: { user, profile } }));
     if (announce && u) U().toast(`Connecté : ${profile.prenom || u.email}`);
+  }
+
+  /* ---------- abonnement (voir supabase/abonnements.sql et acces.js) ---------- */
+  async function loadAbo() {
+    if (!user) { abo = null; return; }
+    if (PAY) { await isAdmin(); const { data } = await sb.from('abonnements').select('formule, statut, fin_periode, annulation_prevue, stripe_customer').eq('user_id', user.id).maybeSingle(); abo = data || null; }
+  }
+  function acces() {
+    if (!PAY) return { full: true, raison: 'libre' };
+    if (!loaded) return { full: true, raison: 'chargement' };
+    if (!user) return { full: false, raison: 'anonyme' };
+    if (admin) return { full: true, raison: 'admin' };
+    const now = Date.now(), payant = abo && abo.statut === 'active' && (!abo.fin_periode || new Date(abo.fin_periode).getTime() > now);
+    if (payant) return { full: true, raison: 'payant', formule: abo.formule, fin: abo.fin_periode, annulation: !!abo.annulation_prevue };
+    const e = profile && profile.essai_fin ? new Date(profile.essai_fin).getTime() : 0;
+    if (e > now) return { full: true, raison: 'essai', fin: profile.essai_fin, jours: Math.max(1, Math.ceil((e - now) / 864e5)) };
+    return { full: false, raison: 'expire' };
+  }
+  async function appeler(fn, body) {
+    await init(); if (!user) throw new Error('Connecte-toi pour continuer.');
+    const { data, error } = await sb.functions.invoke(fn, { body });
+    if (error) { let m = ''; try { m = (await error.context.json()).error; } catch (e) {} throw new Error(m || 'Le service de paiement ne répond pas. Réessaie dans un instant.'); }
+    if (!data || !data.url) throw new Error((data && data.error) || 'Réponse inattendue du service de paiement.');
+    location.href = data.url;
+  }
+  const checkout = plan => appeler('stripe-checkout', { plan });
+  const portal = () => appeler('stripe-portal', {});
+  // retour de Stripe (?paiement=ok) : l'accès s'active dès que Stripe a prévenu le serveur, on réinterroge quelques fois
+  async function retourPaiement() {
+    try {
+      const q = new URLSearchParams(location.search), p = q.get('paiement'); if (!p) return;
+      history.replaceState(null, '', location.pathname);
+      if (p === 'annule') { U().toast('Paiement annulé : rien n’a été débité.'); return; }
+      U().toast('Merci ! Ton accès s’active dans quelques secondes.');
+      for (let i = 0; i < 6 && !(abo && abo.statut === 'active'); i++) { await new Promise(r => setTimeout(r, 2500)); await loadAbo(); }
+      document.dispatchEvent(new CustomEvent('compte', { detail: { user, profile } }));
+    } catch (e) { console.warn(e); }
+  }
+  async function planEnAttente() {
+    try { const p = sessionStorage.getItem('pass-plan'); if (p && user && PAY) { sessionStorage.removeItem('pass-plan'); await checkout(p); } } catch (e) { U().toast(e.message); }
   }
 
   /* ---------- progression ---------- */
@@ -97,6 +140,7 @@
     if (user) {
       app.innerHTML = `<div class="home wrap acc">
         <div class="hero"><span class="eyebrow">Mon compte</span><h2>${esc(profile.prenom)} <em>${esc(profile.nom)}</em></h2><p>${esc(profile.email || user.email)}</p></div>
+        ${PAY ? abonnementHTML() : ''}
         <section class="group"><h3>Progression</h3><p class="note-src">Vos résultats, flashcards, planning, coupes et demandes sont enregistrés dans votre compte : connectez-vous sur un autre appareil pour les retrouver.</p>
           <div class="hgrade"><button class="btn blue" id="accSync">Synchroniser maintenant</button></div></section>
         <section class="group"><h3>Mes informations</h3>
@@ -104,6 +148,7 @@
           <div class="hgrade"><button class="btn" type="submit">Enregistrer</button><span class="note-src" id="accMsg"></span></div></form></section>
         <div class="hgrade"><button class="btn" id="accOut">Se déconnecter</button></div>
       </div>`;
+      if (PAY) { if (window.Gate) window.Gate.bindBuy(app); const pb = $('#accPortal'); if (pb) pb.onclick = async () => { pb.disabled = true; try { await portal(); } catch (e) { U().toast(e.message); pb.disabled = false; } }; }
       $('#accSync').onclick = async () => { await pull(); U().toast('Progression synchronisée.'); };
       $('#accEdit').onsubmit = async e => { e.preventDefault(); const f = e.target, p = { prenom: f.prenom.value.trim(), nom: f.nom.value.trim() }; const { error } = await sb.from('profiles').update(p).eq('id', user.id); if (error) $('#accMsg').textContent = msg(error); else { Object.assign(profile, p); U().toast('Enregistré.'); open(); } };
       $('#accOut').onclick = async () => { await push(true); await sb.auth.signOut(); user = null; U().toast('Déconnecté. Votre progression reste aussi sur cet appareil.'); open(); };
@@ -131,18 +176,29 @@
         if (mode === 'signup') {
           const { data, error } = await sb.auth.signUp({ email, password: f.pw.value, options: { data: { prenom: f.prenom.value.trim(), nom: f.nom.value.trim() }, emailRedirectTo: location.origin + '/' } });
           if (error) throw error;
-          if (data.session) { await setUser(data.session.user); open.mode = 'login'; U().home(); }
+          if (data.session) { await setUser(data.session.user); open.mode = 'login'; U().home(); planEnAttente(); }
           else { say(''); U().toast('Compte créé : confirmez votre adresse avec le lien reçu par e-mail, puis connectez-vous.'); open.mode = 'login'; open(); }
         } else if (mode === 'reset') {
           const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
           if (error) throw error; say('Lien envoyé (pensez à regarder les indésirables).');
         } else {
           const { data, error } = await sb.auth.signInWithPassword({ email, password: f.pw.value });
-          if (error) throw error; await setUser(data.user); U().home();
+          if (error) throw error; await setUser(data.user); U().home(); planEnAttente();
         }
       } catch (err) { say(msg(err)); }
       btn.disabled = false;
     };
+  }
+  function abonnementHTML() {
+    const { esc } = U(), a = acces(), d = x => new Date(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const plans = window.Gate ? window.Gate.plansHTML() : '';
+    const portail = (l) => abo && abo.stripe_customer ? '<div class="hgrade"><button class="btn" id="accPortal">' + l + '</button></div>' : '';
+    let t;
+    if (a.raison === 'admin') t = '<p>Compte administrateur : accès complet.</p>';
+    else if (a.raison === 'payant') t = '<p>Formule ' + esc(a.formule || '') + ' active' + (a.fin ? (a.annulation || a.formule !== 'mensuel' ? ', jusqu’au ' : ', prochain renouvellement le ') + d(a.fin) : '') + '.' + (a.annulation ? ' Elle ne sera pas renouvelée.' : '') + '</p>' + portail('Gérer mon abonnement et mes factures');
+    else if (a.raison === 'essai') t = '<p>Essai gratuit : encore ' + a.jours + ' jour' + (a.jours > 1 ? 's' : '') + ' (jusqu’au ' + d(a.fin) + '). Choisis une formule quand tu veux.</p>' + plans;
+    else t = '<p>' + (a.raison === 'expire' ? 'Ton essai gratuit est terminé : tu es en formule Découverte.' : 'Formule Découverte.') + ' Choisis une formule pour retrouver tout le contenu.</p>' + plans + portail('Mes factures');
+    return '<section class="group"><h3>Abonnement</h3>' + t + '</section>';
   }
   function msg(e) {
     const m = (e && e.message) || String(e);
@@ -163,10 +219,9 @@
   async function allFixes() { await init(); const { data, error } = await sb.from('corrections').select('user_id, qkey, answer, original, created_at'); if (error) throw error; return data || []; }
   async function decide(qkey, statut, answer, original) { await init(); const { error } = await sb.from('corrections_validees').upsert({ qkey, statut, answer, original, decided_at: new Date().toISOString() }); if (error) throw error; }
   async function undecide(qkey) { await init(); const { error } = await sb.from('corrections_validees').delete().eq('qkey', qkey); if (error) throw error; }
-  document.addEventListener('compte', () => { admin = null; });
 
   window.Compte = {
-    on: ON, init, open, signup() { open.mode = 'signup'; open(); }, login() { open.mode = 'login'; open(); }, push, pull, sendDemande, listDemandes, deleteDemande, pushFix, delFix, loadDecisions, isAdmin, allFixes, decide, undecide,
+    on: ON, pay: PAY, init, acces, checkout, portal, retourPaiement, planEnAttente, open, signup() { open.mode = 'signup'; open(); }, login() { open.mode = 'login'; open(); }, push, pull, sendDemande, listDemandes, deleteDemande, pushFix, delFix, loadDecisions, isAdmin, allFixes, decide, undecide,
     get user() { return user; }, get profile() { return profile; },
     label() { return user ? (profile && profile.prenom ? profile.prenom + ' ' + (profile.nom || '') : user.email) : 'Se connecter'; }
   };
