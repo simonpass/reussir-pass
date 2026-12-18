@@ -25,9 +25,13 @@
     if (e) return A.find(x => x.ue === e.ue) === e;
     return !B.some(x => x.id === id);
   }
-  const bloque = vue => ON && !full() && BLOQUEES.includes(vue);
-  const examOk = id => !ON || full() || gratuite(id);
-  const listeOk = list => !ON || full() || list.every(([eid]) => gratuite(eid));
+  // essai sans parrainage : tout le contenu de l'UE libre (UE1), formule Découverte ailleurs
+  const ueLibre = () => { const a = acces(); return a.ueLibre || null; };
+  const ueDe = id => { const e = (window.ANNALES || []).concat(window.BANK || []).find(x => x.id === id); return e ? (e.ue || 'UE4') : null; };
+  const libre = id => !!ueLibre() && ueDe(id) === ueLibre();
+  const bloque = vue => ON && !full() && BLOQUEES.includes(vue) && !(ueLibre() && U().currentUe && U().currentUe() === ueLibre());
+  const examOk = id => !ON || full() || gratuite(id) || libre(id);
+  const listeOk = list => !ON || full() || list.every(([eid]) => gratuite(eid) || libre(eid));
 
   function plansHTML() {
     return `<div class="plans-acc">${FORMULES.map(f => `<div class="plan-acc${f.reco ? ' reco' : ''}"><h4>${f.nom}</h4><div class="pr">${f.prix} <small>${f.duree}</small></div><ul>${f.lignes.map(l => `<li>${l}</li>`).join('')}</ul>${f.reco ? '<span class="rc">Formule recommandée</span>' : ''}<button class="btn ${f.reco ? 'orange' : ''}" data-buy="${f.id}">Choisir</button></div>`).join('')}</div>`;
@@ -45,17 +49,18 @@
     let titre, texte, actions = '';
     if (!C().user) {
       titre = `${nom} fait partie de l’abonnement`;
-      texte = 'Crée un compte : tu as 7 jours avec tout le contenu, sans carte bancaire. Ensuite tu choisis une formule, ou tu gardes la formule Découverte, gratuite.';
+      texte = 'Crée un compte : tu as 7 jours d’essai avec toute l’UE1, sans carte bancaire. Ensuite tu choisis une formule, ou tu gardes la formule Découverte, gratuite.';
       actions = '<div class="hgrade"><button class="btn orange" data-go="signup">Créer un compte</button><button class="btn" data-go="login">J’ai déjà un compte</button></div>';
     } else {
       titre = a.raison === 'expire' ? 'Ton essai gratuit est terminé' : `${nom} fait partie de l’abonnement`;
-      texte = 'Choisis une formule pour retrouver tout le contenu. Tu gardes dans tous les cas la formule Découverte : une annale par UE, tes flashcards, ton cahier d’erreurs et ton planning.';
-      actions = plansHTML();
+      texte = a.raison === 'essai' ? `Pendant ton essai gratuit, tu as tout le contenu de l’${a.ueLibre}. Pour les autres UE, choisis une formule.` : 'Choisis une formule pour retrouver tout le contenu. Tu gardes dans tous les cas la formule Découverte : une annale par UE, tes flashcards, ton cahier d’erreurs et ton planning.';
+      actions = (a.raison === 'essai' && a.ueLibre ? `<div class="hgrade"><button class="btn orange" id="wallUe">Ouvrir l’${a.ueLibre}</button></div>` : '') + plansHTML();
     }
     app.innerHTML = `<div class="home wrap acc"><div class="hero"><h2>${esc(titre)}</h2><p>${esc(texte)}</p></div>${actions}
       <div class="hgrade"><button class="btn" id="wallBack">Retour</button></div></div>`;
     app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => C()[b.dataset.go]());
     bindBuy(app);
+    const wu = document.getElementById('wallUe'); if (wu) wu.onclick = () => { montre = false; U().setUe(a.ueLibre); U().setView(vue in NOMS && BLOQUEES.includes(vue) ? vue : 'annales'); U().home(); };
     document.getElementById('wallBack').onclick = () => { montre = false; U().setView('annales'); U().home(); };
   }
   function pied() {
