@@ -29,7 +29,7 @@
   async function setUser(u, announce = true) {
     user = u; profile = null; abo = null; admin = null;
     if (u) {
-      const { data } = await sb.from('profiles').select(PAY ? 'prenom, nom, email, essai_fin' : 'prenom, nom, email').eq('id', u.id).maybeSingle();
+      const { data } = await sb.from('profiles').select(PAY ? 'prenom, nom, email, essai_fin, parrain' : 'prenom, nom, email').eq('id', u.id).maybeSingle();
       profile = data || { prenom: (u.user_metadata || {}).prenom || '', nom: (u.user_metadata || {}).nom || '', email: u.email };
       await loadAbo();
       await pull();
@@ -38,6 +38,13 @@
     document.dispatchEvent(new CustomEvent('compte', { detail: { user, profile } }));
     if (announce && u) U().toast(`Connecté : ${profile.prenom || u.email}`);
   }
+
+  /* ---------- parrainage : ?parrain=CODE dans l'adresse, gardé jusqu'à la création du compte ---------- */
+  function codeParrain() {
+    try { const q = new URLSearchParams(location.search).get('parrain'); if (q && /^[0-9a-f]{8}$/i.test(q)) localStorage.setItem('pass-parrain', q.toLowerCase()); return localStorage.getItem('pass-parrain') || ''; } catch (e) { return ''; }
+  }
+  codeParrain();
+  const lienParrain = () => user ? location.origin + '/?parrain=' + user.id.slice(0, 8) : '';
 
   /* ---------- abonnement (voir supabase/abonnements.sql et acces.js) ---------- */
   async function loadAbo() {
@@ -52,7 +59,8 @@
     const now = Date.now(), payant = abo && abo.statut === 'active' && (!abo.fin_periode || new Date(abo.fin_periode).getTime() > now);
     if (payant) return { full: true, raison: 'payant', formule: abo.formule, fin: abo.fin_periode, annulation: !!abo.annulation_prevue };
     const e = profile && profile.essai_fin ? new Date(profile.essai_fin).getTime() : 0;
-    if (e > now) return { full: true, raison: 'essai', fin: profile.essai_fin, jours: Math.max(1, Math.ceil((e - now) / 864e5)) };
+    // essai : tout le contenu si le compte vient d'un lien de parrainage, sinon seulement l'UE1
+    if (e > now) return { full: !!profile.parrain, raison: 'essai', parraine: !!profile.parrain, ueLibre: profile.parrain ? null : 'UE1', fin: profile.essai_fin, jours: Math.max(1, Math.ceil((e - now) / 864e5)) };
     return { full: false, raison: 'expire' };
   }
   async function appeler(fn, body) {
@@ -148,7 +156,7 @@
           <div class="hgrade"><button class="btn" type="submit">Enregistrer</button><span class="note-src" id="accMsg"></span></div></form></section>
         <div class="hgrade"><button class="btn" id="accOut">Se déconnecter</button></div>
       </div>`;
-      if (PAY) { if (window.Gate) window.Gate.bindBuy(app); const pb = $('#accPortal'); if (pb) pb.onclick = async () => { pb.disabled = true; try { await portal(); } catch (e) { U().toast(e.message); pb.disabled = false; } }; }
+      if (PAY) { if (window.Gate) window.Gate.bindBuy(app); const pc = $('#accParrainCopy'); if (pc) pc.onclick = async () => { const i = $('#accParrain'); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand('copy'); } U().toast('Lien copié.'); }; const pb = $('#accPortal'); if (pb) pb.onclick = async () => { pb.disabled = true; try { await portal(); } catch (e) { U().toast(e.message); pb.disabled = false; } }; }
       $('#accSync').onclick = async () => { await pull(); U().toast('Progression synchronisée.'); };
       $('#accEdit').onsubmit = async e => { e.preventDefault(); const f = e.target, p = { prenom: f.prenom.value.trim(), nom: f.nom.value.trim() }; const { error } = await sb.from('profiles').update(p).eq('id', user.id); if (error) $('#accMsg').textContent = msg(error); else { Object.assign(profile, p); U().toast('Enregistré.'); open(); } };
       $('#accOut').onclick = async () => { await push(true); await sb.auth.signOut(); user = null; U().toast('Déconnecté. Votre progression reste aussi sur cet appareil.'); open(); };
@@ -174,7 +182,7 @@
         await init();
         const email = f.email.value.trim();
         if (mode === 'signup') {
-          const { data, error } = await sb.auth.signUp({ email, password: f.pw.value, options: { data: { prenom: f.prenom.value.trim(), nom: f.nom.value.trim() }, emailRedirectTo: location.origin + '/' } });
+          const { data, error } = await sb.auth.signUp({ email, password: f.pw.value, options: { data: Object.assign({ prenom: f.prenom.value.trim(), nom: f.nom.value.trim() }, codeParrain() ? { parrain: codeParrain() } : {}), emailRedirectTo: location.origin + '/' } });
           if (error) throw error;
           if (data.session) { await setUser(data.session.user); open.mode = 'login'; U().home(); planEnAttente(); }
           else { say(''); U().toast('Compte créé : confirmez votre adresse avec le lien reçu par e-mail, puis connectez-vous.'); open.mode = 'login'; open(); }
@@ -196,9 +204,11 @@
     let t;
     if (a.raison === 'admin') t = '<p>Compte administrateur : accès complet.</p>';
     else if (a.raison === 'payant') t = '<p>Formule ' + esc(a.formule || '') + ' active' + (a.fin ? (a.annulation || a.formule !== 'mensuel' ? ', jusqu’au ' : ', prochain renouvellement le ') + d(a.fin) : '') + '.' + (a.annulation ? ' Elle ne sera pas renouvelée.' : '') + '</p>' + portail('Gérer mon abonnement et mes factures');
-    else if (a.raison === 'essai') t = '<p>Essai gratuit : encore ' + a.jours + ' jour' + (a.jours > 1 ? 's' : '') + ' (jusqu’au ' + d(a.fin) + '). Choisis une formule quand tu veux.</p>' + plans;
+    else if (a.raison === 'essai') t = '<p>Essai gratuit : encore ' + a.jours + ' jour' + (a.jours > 1 ? 's' : '') + ' (jusqu’au ' + d(a.fin) + '), ' + (a.parraine ? 'avec tout le contenu grâce à ton parrainage.' : 'avec toute l’UE1. Les autres UE sont en formule Découverte.') + ' Choisis une formule quand tu veux.</p>' + plans;
     else t = '<p>' + (a.raison === 'expire' ? 'Ton essai gratuit est terminé : tu es en formule Découverte.' : 'Formule Découverte.') + ' Choisis une formule pour retrouver tout le contenu.</p>' + plans + portail('Mes factures');
-    return '<section class="group"><h3>Abonnement</h3>' + t + '</section>';
+    const lien = lienParrain();
+    const parr = lien ? '<section class="group"><h3>Parrainage</h3><p>Envoie ce lien à un ami : en créant son compte avec, il a 7 jours d’essai avec tout le contenu.</p><p><input class="inp" id="accParrain" readonly value="' + esc(lien) + '" onclick="this.select()"></p><div class="hgrade"><button class="btn" id="accParrainCopy">Copier le lien</button></div></section>' : '';
+    return '<section class="group"><h3>Abonnement</h3>' + t + '</section>' + parr;
   }
   function msg(e) {
     const m = (e && e.message) || String(e);

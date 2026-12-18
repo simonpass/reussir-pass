@@ -1,6 +1,9 @@
 /* Nouveautés du site, affichées une fois à l'élève à sa prochaine visite après chaque mise à jour.
    À chaque mise en ligne : ajouter une entrée EN TÊTE (id unique, date, points courts). */
 window.NOUVEAUTES = [
+  { id: '2026-12-18c', date: '18 décembre', points: [
+    'Parrainage : dans Mon compte, tu as un lien à envoyer à tes amis. En créant leur compte avec, ils ont 7 jours d’essai avec tout le contenu.'
+  ] },
   { id: '2026-12-18b', date: '18 décembre', points: [
     'Nouvelle rubrique Abonnement dans Mon compte : tu y vois ta formule et tu peux la gérer.',
     'Ta progression, tes flashcards et ton cahier d’erreurs ne changent pas.'

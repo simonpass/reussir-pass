@@ -865,6 +865,8 @@ body::before, .topbar { background: color-mix(in srgb, var(--brand) 82%, #111); 
 .sfj figcaption { font-size: 11.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .stemfix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; margin: -2px 0 6px; }
 .stemfix .fixbtn { font-size: 12.5px; }
+/* corriger un énoncé ou une réponse : réservé aux administrateurs quand l’accès payant est actif */
+html.no-fix .stemfix, html.no-fix .fixrow .fixbtn, html.no-fix #anFix { display: none !important; }
 .stem .fixtx { width: 100%; font: inherit; }
 .fcimg { display: block; max-width: 100%; max-height: 55vh; margin: 10px auto 0; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
 .addcard { border-style: dashed; background: transparent; cursor: pointer; }
@@ -1366,7 +1368,7 @@ function sesHome() {
     <section class="group"><div class="impask"><div><b>${avail} question${avail > 1 ? 's' : ''} disponible${avail > 1 ? 's' : ''}</b><span>${sel.size ? (flash ? 'dans les chapitres cochés' : 'questions de cours dans les chapitres cochés') : 'Cochez au moins un chapitre'}</span></div><button class="btn orange" id="sesGo" ${avail ? '' : 'disabled'}>Lancer la session</button></div></section>`}
   </div>`;
   const re = () => { const y = window.scrollY; sesHome(); window.scrollTo(0, y); };
-  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); sesHome(); });
+  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); if (window.Gate && Gate.bloque(view)) return Gate.wall(view); sesHome(); });
   bindSesTabs(re);
   app.querySelectorAll('[data-srule]').forEach(b => b.onclick = () => { store.set('anStrict', b.dataset.srule === '1'); re(); });
   app.querySelectorAll('[data-sn]').forEach(b => b.onclick = () => { store.set(flash ? 'sesNF' : 'sesNA', +b.dataset.sn); re(); });
@@ -1419,7 +1421,7 @@ function exosHome() {
       </div>`; }).join('')}</div></section>` : `<p class="note-src">${calc ? 'Aucun exercice de calcul repéré dans les annales de cette UE : essayez « Toutes les questions ».' : 'Pas encore d’annales pour cette UE.'}</p>`}
   </div>`;
   const re = () => { const y = window.scrollY; sesHome(); window.scrollTo(0, y); };
-  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); sesHome(); });
+  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); if (window.Gate && Gate.bloque(view)) return Gate.wall(view); sesHome(); });
   bindSesTabs(re);
   app.querySelectorAll('[data-xc]').forEach(b => b.onclick = () => { store.set('exosCalc', b.dataset.xc === '1'); re(); });
   app.querySelectorAll('[data-xgo]').forEach(b => b.onclick = () => { const t = types[+b.dataset.xgo]; startList(`Exos types · ${t.name} · ${ue}`, shuffle(t.refs.slice())); });
@@ -1455,7 +1457,7 @@ function tutoHome(flash) {
   </div>`;
   const re = () => { const y = window.scrollY; sesHome(); window.scrollTo(0, y); };
   const saveSel = () => { selAll[ue] = [...sel]; store.set('tutoSel', selAll); re(); };
-  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); sesHome(); });
+  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); if (window.Gate && Gate.bloque(view)) return Gate.wall(view); sesHome(); });
   bindSesTabs(re);
   app.querySelectorAll('[data-srule]').forEach(b => b.onclick = () => { store.set('anStrict', b.dataset.srule === '1'); re(); });
   app.querySelectorAll('[data-smode]').forEach(b => b.onclick = () => { mode = b.dataset.smode; store.set('mode', mode); re(); });
@@ -1489,7 +1491,7 @@ function noiresHome() {
     <section class="group"><div class="impask"><div><b>${refs.length} bête${refs.length > 1 ? 's' : ''} noire${refs.length > 1 ? 's' : ''} en ${esc(ue)}</b><span>${refs.length ? 'les plus ratées en premier' : 'Aucune erreur enregistrée pour cette UE pour l’instant'}</span></div><button class="btn orange" id="nnGo" ${refs.length ? '' : 'disabled'}>Lancer la session</button></div></section>
   </div>`;
   const re = () => { const y = window.scrollY; sesHome(); window.scrollTo(0, y); };
-  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); sesHome(); });
+  app.querySelectorAll('[data-sue]').forEach(b => b.onclick = () => { ue = b.dataset.sue; store.set('ue', ue); if (window.Gate && Gate.bloque(view)) return Gate.wall(view); sesHome(); });
   bindSesTabs(re);
   app.querySelectorAll('[data-nn]').forEach(b => b.onclick = () => { store.set('sesNN', +b.dataset.nn); re(); });
   const rs = $('#anResume'); if (rs) rs.onclick = () => { AN = saved; anRender(); };
@@ -1824,6 +1826,8 @@ function planHome() {
   }
   window.scrollTo(0, 0);
 }
+function fixRights() { const pay = window.Compte && window.Compte.pay; const ac = window.Gate ? window.Gate.acces() : {}; const adm = ac.raison === 'admin' || ac.formule === 'offert'; document.documentElement.classList.toggle('no-fix', !!pay && !adm); }
+fixRights(); document.addEventListener('compte', fixRights); setTimeout(fixRights, 1500);
 const drawer = document.createElement('div'); drawer.className = 'drawer'; drawer.id = 'drawer'; drawer.setAttribute('aria-hidden', 'true');
 document.body.appendChild(drawer);
 function navOpen() {
@@ -2969,7 +2973,7 @@ window.UE4 = {
   esc, toast, home, confirmBox, app, $, CHECK,
   setImports(list) { IMPORTS = list; rebuild(); },
   getImports() { return IMPORTS; },
-  currentUe() { return ue; }, ues() { return UES.slice(); },
+  currentUe() { return ue; }, ues() { return UES.slice(); }, setUe(u) { if (UES.includes(u)) { ue = u; store.set('ue', ue); } },
   bdqMatieres(u) { const B = (window.BDQ || {})[u]; return B ? B.matieres : []; },
   suggestBdq,
   setView(v) { view = v; store.set('view', v); },
